@@ -1,0 +1,64 @@
+{
+ "state_at": [
+  {
+   "t_ms": 507,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 1017,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 2107,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 3017,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 4007,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 5097,
+   "state": "BOOST"
+  },
+  {
+   "t_ms": 6597,
+   "state": "COAST"
+  },
+  {
+   "t_ms": 14227,
+   "state": "APOGEE"
+  },
+  {
+   "t_ms": 14267,
+   "state": "DESCENT"
+  },
+  {
+   "t_ms": 33507,
+   "state": "RECOVERY"
+  },
+  {
+   "t_ms": 35447,
+   "state": "RECOVERY"
+  }
+ ],
+ "emitted": [
+  {
+   "t_ms": 1003,
+   "message_id": "FAULT_EVT",
+   "match": {
+    "code": "ARM_REJECTED"
+   }
+  },
+  {
+   "t_ms": 14210,
+   "message_id": "PYRO_CMD",
+   "match": {
+    "channel": "DROGUE"
+   }
+  }
+ ]
+}

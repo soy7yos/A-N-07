@@ -1,0 +1,30 @@
+{"query_id": "Q-DEV-01", "query": "정점으로 전이할 때 내보내는 점화 명령의 channel 과 duration_ms", "gold_ids": ["SRS-014"]}
+{"query_id": "Q-DEV-02", "query": "이륙을 감지하는 accel_z 기준값", "gold_ids": ["SRS-008", "SRS-009"]}
+{"query_id": "Q-DEV-03", "query": "BOOST 에서 COAST 로 전이하는 accel_z 조건", "gold_ids": ["SRS-010"]}
+{"query_id": "Q-DEV-04", "query": "altitude_m 가 직전 표본보다 낮은 표본이 연속으로 들어올 때 APOGEE 전이", "gold_ids": ["SRS-012"]}
+{"query_id": "Q-DEV-05", "query": "정점을 감지하지 못했을 때 BOOST 로 전이한 시각부터 지난 시간으로 APOGEE 전이", "gold_ids": ["SRS-013"]}
+{"query_id": "Q-DEV-06", "query": "RECOVERY 로 전이하는 착지 조건", "gold_ids": ["SRS-018", "SRS-027"]}
+{"query_id": "Q-DEV-07", "query": "마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘기면 SAFE 전이", "gold_ids": ["SRS-022"]}
+{"query_id": "Q-DEV-08", "query": "배터리 저전압 판정 기준", "gold_ids": ["SRS-029", "SRS-030"]}
+{"query_id": "Q-DEV-09", "query": "ARM 을 수락하는 조건", "gold_ids": ["SRS-005", "SRS-044"]}
+{"query_id": "Q-DEV-10", "query": "ARM 을 수락하지 않으면 내보내는 FAULT_EVT", "gold_ids": ["SRS-006"]}
+{"query_id": "Q-DEV-11", "query": "TELEMETRY 송신 주기와 담는 값", "gold_ids": ["SRS-032", "TELEMETRY"]}
+{"query_id": "Q-DEV-12", "query": "RECOVERY 상태에서 내보내는 BEACON", "gold_ids": ["SRS-020", "SRS-021", "BEACON"]}
+{"query_id": "Q-DEV-13", "query": "PYRO_CMD 메시지의 필드", "gold_ids": ["PYRO_CMD", "SRS-047"]}
+{"query_id": "Q-DEV-14", "query": "기압계 BARO 의 주기", "gold_ids": ["BARO", "SRS-041", "BARO_DATA"]}
+{"query_id": "Q-DEV-15", "query": "비행 컴퓨터의 프레임 주기", "gold_ids": ["OBC", "SRS-037", "SYS-012"]}
+{"query_id": "Q-DEV-16", "query": "상태가 바뀔 때 내보내는 STATE_EVT", "gold_ids": ["SRS-001"]}
+{"query_id": "Q-DEV-17", "query": "PAD 가 아닌 상태에서 받은 GND_CMD 처리", "gold_ids": ["SRS-004", "SRS-026"]}
+{"query_id": "Q-DEV-18", "query": "인터페이스 명세의 범위를 벗어난 입력 메시지", "gold_ids": ["SRS-024"]}
+{"query_id": "Q-DEV-19", "query": "SAFE 상태에서 PYRO_CMD 를 내보내는 조건", "gold_ids": ["SRS-025"]}
+{"query_id": "Q-DEV-20", "query": "SAFE 상태에서 RECOVERY 로 전이", "gold_ids": ["SRS-027"]}
+{"query_id": "Q-DEV-21", "query": "같은 t_ms 를 가진 입력 메시지의 처리 순서", "gold_ids": ["SRS-035"]}
+{"query_id": "Q-DEV-22", "query": "PYRO_CMD 는 한 비행에서 몇 번 내보내나", "gold_ids": ["SRS-015"]}
+{"query_id": "Q-DEV-23", "query": "위성항법 수신 상태와 배터리 전압으로 발사 준비 조건 확인", "gold_ids": ["SYS-003", "CON-003"]}
+{"query_id": "Q-DEV-24", "query": "착지 뒤 회수 팀이 기체를 찾을 수 있도록 위치를 알린다", "gold_ids": ["CON-008", "SYS-008"]}
+{"query_id": "Q-DEV-25", "query": "비행 데이터를 비휘발성 메모리에 기록", "gold_ids": ["SYS-013"]}
+{"query_id": "Q-DEV-26", "query": "IMU_DATA 의 accel_z 단위", "gold_ids": ["SRS-040", "IMU_DATA"]}
+{"query_id": "Q-DEV-27", "query": "모터가 다 타고 난 뒤 올라가는 구간으로 바뀌는 때", "gold_ids": ["SRS-010"]}
+{"query_id": "Q-DEV-28", "query": "꼭대기에 다다른 것을 알아채는 방법", "gold_ids": ["SRS-012"]}
+{"query_id": "Q-DEV-29", "query": "땅에 내려앉았는지 판단하는 규칙", "gold_ids": ["SRS-018"]}
+{"query_id": "Q-DEV-30", "query": "전원이 모자랄 때 비행 제어기가 하는 일", "gold_ids": ["SRS-029"]}

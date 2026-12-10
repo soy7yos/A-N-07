@@ -1,0 +1,12 @@
+processor: {processor_id: OBC, description: 비행 컴퓨터. 입력 메시지를 프레임 단위로 처리, frame_ms: 20}
+sensors:
+- {sensor_id: IMU, description: 관성 센서, period_ms: 20, output_message: IMU_DATA}
+- {sensor_id: BARO, description: 기압계, period_ms: 40, output_message: BARO_DATA}
+- {sensor_id: GNSS, description: 위성항법 수신기, period_ms: 200, output_message: GNSS_DATA}
+- {sensor_id: BATT, description: 배터리 전압 감시기, period_ms: 100, output_message: BATT_DATA}
+actuators:
+- {actuator_id: PYRO, description: 감속 낙하산 점화 장치, input_message: PYRO_CMD}
+radios:
+- radio_id: RADIO
+  description: 지상 송신기
+  input_messages: [STATE_EVT, FAULT_EVT, TELEMETRY, BEACON]

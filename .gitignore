@@ -1,0 +1,37 @@
+# 진행 문서 — Drive에만 두고 GitHub에는 올리지 않는다
+요구사항_*.md
+이해_*
+답변_*
+평가준비_*
+평가문항.md
+CLAUDE.md
+WORKLOG.md
+
+# 과제 화면 사진 — 개인 식별 워터마크·이름·작업표시줄이 찍혀 있다. 절대 올리지 않는다
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# 시크릿
+.env
+.env.local
+*.pem
+*.key
+
+# 평가용 자료 (§4-10)
+eval_data/
+
+# OS · 에디터 · 도구 부산물
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.omc/
+
+# 언어별
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/

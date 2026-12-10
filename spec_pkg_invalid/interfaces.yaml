@@ -1,0 +1,144 @@
+messages:
+- message_id: IMU_DATA
+  description: 관성 센서 측정값. accel_z 는 중력을 뺀 기체 축 방향 가속도
+  producer: IMU
+  consumers: [OBC]
+  period_ms: 20
+  fields:
+  - name: accel_z
+    type: float
+    unit: m/s^2
+    range: [-160, 160]
+  - name: seq
+    type: int
+    unit: count
+    range: [0, 65535]
+- message_id: BARO_DATA
+  description: 기압계 측정값. altitude_m 은 해수면 기준 기압 고도
+  producer: BARO
+  consumers: [OBC]
+  period_ms: 40
+  fields:
+  - name: altitude_m
+    type: float
+    unit: m
+    range: [0, 5000]
+  - name: pressure_pa
+    type: float
+    unit: Pa
+    range: [10000, 110000]
+- message_id: GNSS_DATA
+  description: 위성항법 수신기 측정값. fix 는 0(없음), 2(2차원), 3(3차원)
+  producer: GNSS
+  consumers: [OBC]
+  period_ms: 200
+  fields:
+  - name: lat_deg
+    type: float
+    unit: deg
+    range: [-90, 90]
+  - name: lon_deg
+    type: float
+    unit: deg
+    range: [-180, 180]
+  - name: alt_m
+    type: float
+    unit: m
+    range: [-500, 20000]
+  - name: fix
+    type: int
+    unit: enum
+    range: [0, 3]
+- message_id: BATT_DATA
+  description: 배터리 전압 감시기 측정값
+  producer: BATT
+  consumers: [OBC]
+  period_ms: 100
+  fields:
+  - name: voltage_v
+    type: float
+    range: [0, 12]
+- message_id: GND_CMD
+  description: 지상국 명령. 주기 없음(period_ms 0)
+  producer: GROUND
+  consumers: [OBC]
+  period_ms: 0
+  fields:
+  - name: cmd
+    type: str
+    unit: enum
+    range: [ARM, DISARM]
+- message_id: PYRO_CMD
+  description: 점화 장치 작동 명령. 주기 없음(period_ms 0)
+  producer: OBC
+  consumers: [PYRO]
+  period_ms: 0
+  fields:
+  - name: channel
+    type: str
+    unit: enum
+    range: [DROGUE]
+  - name: duration_ms
+    type: int
+    unit: ms
+    range: [0, 2000]
+- message_id: STATE_EVT
+  description: 상태 변경 알림. 주기 없음(period_ms 0)
+  producer: OBC
+  consumers: [RADIO]
+  period_ms: 0
+  fields:
+  - name: from_state
+    type: str
+    unit: enum
+    range: &id001 [PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE]
+  - name: to_state
+    type: str
+    unit: enum
+    range: *id001
+- message_id: FAULT_EVT
+  description: 고장 알림. 주기 없음(period_ms 0)
+  producer: OBC
+  consumers: [RADIO]
+  period_ms: 0
+  fields:
+  - name: code
+    type: str
+    unit: enum
+    range: [IMU_LOST, LOW_BATT, ARM_REJECTED]
+  - name: state
+    type: str
+    unit: enum
+    range: *id001
+- message_id: TELEMETRY
+  description: 지상으로 보내는 주기 상태 보고
+  producer: OBC
+  consumers: [RADIO]
+  period_ms: 100
+  fields:
+  - name: state
+    type: str
+    unit: enum
+    range: *id001
+  - name: altitude_m
+    type: float
+    unit: m
+    range: [0, 5000]
+  - name: batt_v
+    type: float
+    unit: V
+    range: [0, 12]
+- message_id: BEACON
+  description: 회수용 위치 신호
+  producer: OBC
+  consumers: [RADIO]
+  period_ms: 1000
+  fields:
+  - name: lat_deg
+    type: float
+    unit: deg
+    range: [-90, 90]
+  - name: lon_deg
+    type: float
+    unit: deg
+    range: [-180, 180]

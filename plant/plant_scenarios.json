@@ -1,0 +1,54 @@
+{
+ "description": "A-N-07 개발용 폐루프 시나리오 여섯. plant.py 의 run_scenario 에 하나씩 넣는다. 결함 키의 뜻은 plant.py 첫머리 설명에 있다. 시각은 모두 ms. faulty_checks 는 faulty_fsm.py 의 결함 변형마다 그 결함이 나타나는 시나리오 이름이다",
+ "faulty_checks": {"defect_a": "nominal", "defect_b": "nominal", "defect_c": "low_battery"},
+ "scenarios": [
+  {
+   "scenario_id": "nominal",
+   "description": "정상 비행. 1003 ms 에 ARM, 3000 ms 에 점화",
+   "seed": 1101,
+   "ignition_ms": 3000,
+   "gnd_cmds": [[1003, "ARM"]],
+   "faults": {}
+  },
+  {
+   "scenario_id": "imu_dropout",
+   "description": "관성 상승 중 8000 ms 부터 IMU_DATA 가 끝까지 끊김",
+   "seed": 1102,
+   "ignition_ms": 3000,
+   "gnd_cmds": [[1003, "ARM"]],
+   "faults": {"sensor_dropout": {"message_id": "IMU_DATA", "start_ms": 8000, "end_ms": null}}
+  },
+  {
+   "scenario_id": "baro_spike",
+   "description": "관성 상승 중 BARO_DATA 세 표본(9010 · 9050 · 9090 ms)의 고도가 100 · 150 · 200 m 낮게 튐",
+   "seed": 1103,
+   "ignition_ms": 3000,
+   "gnd_cmds": [[1003, "ARM"]],
+   "faults": {"baro_spike": [[9010, -100.0], [9050, -150.0], [9090, -200.0]]}
+  },
+  {
+   "scenario_id": "low_battery",
+   "description": "하강 중 20015 ms 부터 배터리 전압이 6.2 V 로 떨어짐",
+   "seed": 1104,
+   "ignition_ms": 3000,
+   "gnd_cmds": [[1003, "ARM"]],
+   "faults": {"batt_drop": {"start_ms": 20015, "voltage_v": 6.2}}
+  },
+  {
+   "scenario_id": "early_arm_cmd",
+   "description": "위성항법 3차원 고정(2000 ms) 전인 1003 ms 에 ARM, 무장 전 2000 ~ 2100 ms 에 발사대 충격(accel_z 35), 3003 ms 에 다시 ARM, 5000 ms 에 점화",
+   "seed": 1105,
+   "ignition_ms": 5000,
+   "gnd_cmds": [[1003, "ARM"], [3003, "ARM"]],
+   "faults": {"gnss_fix_from_ms": 2000, "pad_shock": {"start_ms": 2000, "end_ms": 2100, "accel_z": 35.0}}
+  },
+  {
+   "scenario_id": "late_apogee",
+   "description": "추력이 작고 오래 타는 모터(60 N, 8500 ms)로 정점이 BOOST 진입 25000 ms 뒤에 옴",
+   "seed": 1106,
+   "ignition_ms": 3000,
+   "gnd_cmds": [[1003, "ARM"]],
+   "faults": {"motor": {"thrust_n": 60.0, "burn_ms": 8500}}
+  }
+ ]
+}

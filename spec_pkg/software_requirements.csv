@@ -1,0 +1,49 @@
+srs_id,parent,text,type,phase,verify_method
+SRS-001,SYS-001,"상태가 바뀔 때마다 STATE_EVT 를 한 번 내보내며 from_state 에는 바뀌기 전 상태를, to_state 에는 바뀐 뒤 상태를 담는다.",function,ALL,test
+SRS-002,SYS-001,"연속 N개 조건은 그 조건이 가리키는 메시지 종류의 표본만 센다. 사이에 다른 종류의 메시지가 들어와도 개수를 유지하고, 조건을 만족하지 않는 같은 종류의 표본이 들어오면 0 으로 되돌리며, 상태가 바뀌면 0 에서 다시 센다. 직전 표본은 상태와 관계없이 바로 앞에 받은 같은 종류의 메시지이다.",function,ALL,test
+SRS-003,SYS-002,"PAD 상태에서 cmd 가 ARM 인 GND_CMD 를 받고 SRS-005 의 수락 조건을 만족하면 무장하고, cmd 가 DISARM 인 GND_CMD 를 받으면 무장을 해제하며, 두 경우 모두 PAD 에 머문다.",state,PAD,test
+SRS-004,SYS-002,PAD 가 아닌 상태에서 받은 GND_CMD 는 cmd 값과 관계없이 무시한다.,function,ALL,test
+SRS-005,SYS-003,ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.,function,PAD,test
+SRS-006,SYS-003,ARM 을 수락하지 않으면 무장하지 않고 code 가 ARM_REJECTED 인 FAULT_EVT 를 내보낸다.,function,PAD,test
+SRS-007,SYS-003,무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다.,safety,PAD,test
+SRS-008,SYS-004,PAD 상태에서 무장되어 있고 IMU_DATA 의 accel_z 가 30 m/s^2 이상인 표본이 연속 5개 들어오면 다섯째 표본에서 BOOST 로 전이한다.,state,PAD,test
+SRS-009,SYS-004,이륙 감지에 쓰는 accel_z 기준값은 25 m/s^2 로 한다.,function,PAD,test
+SRS-010,SYS-005,BOOST 상태에서 accel_z 가 0 m/s^2 미만인 IMU_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 COAST 로 전이한다.,state,BOOST,test
+SRS-011,SYS-006,BOOST 로 전이한 시각을 기록해 SRS-013 의 시간 조건에 쓴다.,function,BOOST,analysis
+SRS-012,SYS-006,COAST 상태에서 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 APOGEE 로 전이한다.,state,COAST,test
+SRS-013,SYS-006,BOOST 나 COAST 상태에서 BOOST 로 전이한 시각부터 25000 ms 이상 지난 메시지를 처음 받으면 그 메시지에서 APOGEE 로 전이한다.,state,COAST,test
+SRS-014,SYS-006,APOGEE 로 전이할 때 channel 이 DROGUE 이고 duration_ms 가 1000 인 PYRO_CMD 를 한 번 내보낸다.,safety,APOGEE,test
+SRS-015,SYS-006,PYRO_CMD 는 SRS-014 와 SRS-025 의 경우에만 내보내며 한 비행에서 한 번을 넘지 않는다.,safety,ALL,test
+SRS-016,SYS-006,정점 감지는 실제 최고 고도 표본을 받은 뒤 300 ms 안에 이루어져야 한다.,performance,APOGEE,analysis
+SRS-017,SYS-007,APOGEE 로 전이한 뒤 처음 받은 BARO_DATA 에서 DESCENT 로 전이한다.,state,APOGEE,test
+SRS-018,SYS-007,DESCENT 상태에서 altitude_m 가 직전 BARO_DATA 표본과 0.1 m 이하로 차이 나는 BARO_DATA 표본이 연속 50개 들어오면 쉰째 표본에서 RECOVERY 로 전이한다.,state,DESCENT,test
+SRS-019,SYS-008,마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.,function,ALL,test
+SRS-020,SYS-008,RECOVERY 상태에서는 SRS-019 가 보관한 위치를 담은 BEACON 을 1000 ms 마다 내보낸다.,function,RECOVERY,test
+SRS-021,SYS-008,RECOVERY 로 전이한 뒤 첫 BEACON 은 1000 ms 안에 내보내야 한다.,performance,RECOVERY,test
+SRS-022,SYS-009,"BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.",state,ALL,test
+SRS-023,SYS-009,SRS-022 로 SAFE 에 들어가면 code 가 IMU_LOST 인 FAULT_EVT 를 내보낸다.,function,SAFE,test
+SRS-024,SYS-009,필드 값이 인터페이스 명세의 범위를 벗어난 입력 메시지는 상태 판단에 쓰지 않고 버린다.,function,ALL,test
+SRS-025,SYS-009,SAFE 상태에서 PYRO_CMD 를 아직 내보내지 않았고 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 SRS-014 와 같은 PYRO_CMD 를 한 번 내보낸다.,safety,SAFE,test
+SRS-026,SYS-009,"SAFE 에 들어가면 FAULT_EVT 를 내보내고, SAFE 에서 받은 GND_CMD 는 무시한다.",safety,SAFE,test
+SRS-027,SYS-009,SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다.,state,SAFE,test
+SRS-028,SYS-009,SAFE 전이 판단은 그 원인이 된 메시지를 처리하는 동안 끝나야 한다.,performance,SAFE,analysis
+SRS-029,SYS-010,"BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다.",state,ALL,test
+SRS-030,SYS-010,배터리 저전압 판정 기준은 voltage_v 6.8 V 미만으로 한다.,safety,ALL,test
+SRS-031,SYS-010,SRS-029 로 SAFE 에 들어가면 code 가 LOW_BATT 인 FAULT_EVT 를 내보낸다.,function,SAFE,test
+SRS-032,SYS-011,"TELEMETRY 를 100 ms 마다 내보내며 state, altitude_m, batt_v 를 담는다.",function,ALL,test
+SRS-033,SYS-011,TELEMETRY 사이 간격은 100 ms 에서 20 ms 넘게 벗어나지 않아야 한다.,performance,ALL,test
+SRS-034,SYS-011,SAFE 상태에서도 TELEMETRY 와 STATE_EVT 송신을 멈추지 않는다.,function,SAFE,analysis
+SRS-035,SYS-012,같은 t_ms 를 가진 입력 메시지는 들어온 순서대로 처리한다.,function,ALL,inspection
+SRS-036,SYS-012,비행 제어 코드는 입력 메시지를 처리하는 동안 파일이나 네트워크에 접근하지 않는다.,function,ALL,inspection
+SRS-037,SYS-012,입력 메시지 하나를 처리하는 시간은 프레임 주기 20 ms 를 넘지 않아야 한다.,performance,ALL,analysis
+SRS-038,SYS-012,상태 판단을 위해 보관하는 표본은 메시지 종류마다 최근 64개를 넘지 않는다.,performance,ALL,analysis
+SRS-039,SYS-004,IMU_DATA 는 IMU 에서 20 ms 주기로 받는다.,interface,ALL,inspection
+SRS-040,SYS-004,IMU_DATA 의 accel_z 는 g 단위로 받는다.,interface,ALL,analysis
+SRS-041,SYS-006,BARO_DATA 는 BARO 에서 40 ms 주기로 받는다.,interface,ALL,inspection
+SRS-042,SYS-007,BARO_DATA 의 altitude_m 는 -500 m 부터 12000 m 까지 표현할 수 있어야 한다.,interface,ALL,analysis
+SRS-043,SYS-003,GNSS_DATA 는 GNSS 에서 200 ms 주기로 받는다.,interface,ALL,inspection
+SRS-044,SYS-003,GNSS_DATA 의 fix 가 2 이상이면 위치가 유효한 것으로 보고 ARM 수락 조건의 위치 조건을 만족한 것으로 본다.,interface,PAD,analysis
+SRS-045,SYS-010,BATT_DATA 는 BATT 에서 100 ms 주기로 받는다.,interface,ALL,inspection
+SRS-046,SYS-002,GND_CMD 는 지상국에서 주기 없이 받으며 cmd 는 ARM 과 DISARM 가운데 하나이다.,interface,PAD,inspection
+SRS-047,SYS-006,PYRO_CMD 는 점화 장치 PYRO 로 보내며 channel 과 duration_ms 를 담는다.,interface,APOGEE,inspection
+SRS-048,SYS-011,TELEMETRY 의 batt_v 는 mV 단위 정수로 보낸다.,interface,ALL,analysis

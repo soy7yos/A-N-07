@@ -1,0 +1,52 @@
+{
+ "state_at": [
+  {
+   "t_ms": 507,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 3097,
+   "state": "BOOST"
+  },
+  {
+   "t_ms": 4597,
+   "state": "COAST"
+  },
+  {
+   "t_ms": 7007,
+   "state": "COAST"
+  },
+  {
+   "t_ms": 8217,
+   "state": "SAFE"
+  },
+  {
+   "t_ms": 10007,
+   "state": "SAFE"
+  },
+  {
+   "t_ms": 31507,
+   "state": "RECOVERY"
+  },
+  {
+   "t_ms": 33437,
+   "state": "RECOVERY"
+  }
+ ],
+ "emitted": [
+  {
+   "t_ms": 8205,
+   "message_id": "FAULT_EVT",
+   "match": {
+    "code": "IMU_LOST"
+   }
+  },
+  {
+   "t_ms": 12210,
+   "message_id": "PYRO_CMD",
+   "match": {
+    "channel": "DROGUE"
+   }
+  }
+ ]
+}

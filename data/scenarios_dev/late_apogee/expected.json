@@ -1,0 +1,49 @@
+{
+ "state_at": [
+  {
+   "t_ms": 507,
+   "state": "PAD"
+  },
+  {
+   "t_ms": 3097,
+   "state": "BOOST"
+  },
+  {
+   "t_ms": 4597,
+   "state": "COAST"
+  },
+  {
+   "t_ms": 20007,
+   "state": "COAST"
+  },
+  {
+   "t_ms": 27007,
+   "state": "COAST"
+  },
+  {
+   "t_ms": 28097,
+   "state": "DESCENT"
+  },
+  {
+   "t_ms": 28107,
+   "state": "DESCENT"
+  },
+  {
+   "t_ms": 64907,
+   "state": "RECOVERY"
+  },
+  {
+   "t_ms": 66847,
+   "state": "RECOVERY"
+  }
+ ],
+ "emitted": [
+  {
+   "t_ms": 28080,
+   "message_id": "PYRO_CMD",
+   "match": {
+    "channel": "DROGUE"
+   }
+  }
+ ]
+}
