@@ -1,0 +1,16 @@
+$ python -m avspec.index --input outputs/spec --output outputs/index
+chunks=91 con=12 sys=16 srs=48 msg=10 sensor=4 cpu=1
+exit=0
+
+$ python -m avspec.search --index outputs/index --queries data/queries_dev.jsonl --top-k 5 --output outputs/search_dev
+k=5 queries=30 hits=26 recall_at_k=0.8666666666666667
+miss Q-DEV-27 gold=['SRS-010'] got=['con:CON-004', 'srs:SRS-001', 'con:CON-007', 'con:CON-005', 'srs:SRS-002']
+miss Q-DEV-28 gold=['SRS-012'] got=['srs:SRS-007', 'srs:SRS-002', 'srs:SRS-044', 'con:CON-003', 'sys:SYS-003']
+miss Q-DEV-29 gold=['SRS-018'] got=['srs:SRS-038', 'srs:SRS-028', 'srs:SRS-024', 'con:CON-001', 'srs:SRS-037']
+miss Q-DEV-30 gold=['SRS-029'] got=['con:CON-009', 'sys:SYS-010', 'sys:SYS-013', 'sys:SYS-011', 'sys:SYS-007']
+exit=0
+
+$ (같은 두 명령 한 번 더 실행 후 SHA256 비교)
+outputs/index/chunks.jsonl 1회=31F513C7AECE26AE 2회=31F513C7AECE26AE 같음=True
+outputs/search_dev/retrieval_results.jsonl 1회=38E3D9304F09F011 2회=38E3D9304F09F011 같음=True
+outputs/search_dev/retrieval_metrics.json 1회=F115DEF2815F473F 2회=F115DEF2815F473F 같음=True

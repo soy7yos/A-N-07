@@ -1,0 +1,91 @@
+{"chunk_id": "con:CON-001", "kind": "con", "ref_id": "CON-001", "text": "CON-001 ALL 비행 제어기는 발사 대기부터 회수까지 비행 국면을 스스로 판단해 순서대로 진행한다."}
+{"chunk_id": "con:CON-002", "kind": "con", "ref_id": "CON-002", "text": "CON-002 PAD 발사 대기 중 운용자는 지상 명령으로 기체를 무장하거나 무장을 해제한다."}
+{"chunk_id": "con:CON-003", "kind": "con", "ref_id": "CON-003", "text": "CON-003 PAD 발사 대기 중 위성항법 수신 상태와 배터리 전압을 확인해 발사 준비 여부를 판단한다."}
+{"chunk_id": "con:CON-004", "kind": "con", "ref_id": "CON-004", "text": "CON-004 BOOST 모터가 점화되면 추진 구간을 가속도로 감지한다."}
+{"chunk_id": "con:CON-005", "kind": "con", "ref_id": "CON-005", "text": "CON-005 COAST 연소가 끝나면 관성으로 상승하는 구간을 감지한다."}
+{"chunk_id": "con:CON-006", "kind": "con", "ref_id": "CON-006", "text": "CON-006 APOGEE 최고 고도에 이르면 감속 낙하산을 전개한다."}
+{"chunk_id": "con:CON-007", "kind": "con", "ref_id": "CON-007", "text": "CON-007 DESCENT 낙하산을 편 뒤 하강 구간과 착지를 감지한다."}
+{"chunk_id": "con:CON-008", "kind": "con", "ref_id": "CON-008", "text": "CON-008 RECOVERY 착지 뒤 회수 팀이 기체를 찾을 수 있도록 위치를 알린다."}
+{"chunk_id": "con:CON-009", "kind": "con", "ref_id": "CON-009", "text": "CON-009 ALL 센서가 멈추거나 전원이 부족하면 기체를 안전 상태로 둔다."}
+{"chunk_id": "con:CON-010", "kind": "con", "ref_id": "CON-010", "text": "CON-010 ALL 비행 중 상태와 고도와 전압을 지상에 주기적으로 보낸다."}
+{"chunk_id": "con:CON-011", "kind": "con", "ref_id": "CON-011", "text": "CON-011 ALL 비행 기록을 남겨 비행 뒤 분석에 쓴다."}
+{"chunk_id": "con:CON-012", "kind": "con", "ref_id": "CON-012", "text": "CON-012 PAD 비행 전 지상 시험에서 센서와 점화 회로를 점검한다."}
+{"chunk_id": "sys:SYS-001", "kind": "sys", "ref_id": "SYS-001", "text": "SYS-001 ALL 비행 제어기는 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE 일곱 비행 상태를 관리해야 한다."}
+{"chunk_id": "sys:SYS-002", "kind": "sys", "ref_id": "SYS-002", "text": "SYS-002 PAD 비행 제어기는 지상 명령 ARM 과 DISARM 을 처리해야 한다."}
+{"chunk_id": "sys:SYS-003", "kind": "sys", "ref_id": "SYS-003", "text": "SYS-003 PAD 비행 제어기는 무장 전에 위성항법 수신 상태와 배터리 전압으로 발사 준비 조건을 확인해야 한다."}
+{"chunk_id": "sys:SYS-004", "kind": "sys", "ref_id": "SYS-004", "text": "SYS-004 BOOST 비행 제어기는 관성 센서의 가속도로 이륙을 감지해야 한다."}
+{"chunk_id": "sys:SYS-005", "kind": "sys", "ref_id": "SYS-005", "text": "SYS-005 COAST 비행 제어기는 관성 센서의 가속도로 연소 종료를 감지해야 한다."}
+{"chunk_id": "sys:SYS-006", "kind": "sys", "ref_id": "SYS-006", "text": "SYS-006 APOGEE 비행 제어기는 정점을 감지하고 감속 낙하산 점화 장치를 작동해야 한다."}
+{"chunk_id": "sys:SYS-007", "kind": "sys", "ref_id": "SYS-007", "text": "SYS-007 DESCENT 비행 제어기는 기압 고도로 하강과 착지를 감지해야 한다."}
+{"chunk_id": "sys:SYS-008", "kind": "sys", "ref_id": "SYS-008", "text": "SYS-008 RECOVERY 비행 제어기는 착지 뒤 마지막 위치를 담은 비컨을 송신해야 한다."}
+{"chunk_id": "sys:SYS-009", "kind": "sys", "ref_id": "SYS-009", "text": "SYS-009 ALL 비행 제어기는 관성 센서 이상을 감지하면 안전 상태로 전환해야 한다."}
+{"chunk_id": "sys:SYS-010", "kind": "sys", "ref_id": "SYS-010", "text": "SYS-010 ALL 비행 제어기는 전원 부족을 감지하면 안전 상태로 전환해야 한다."}
+{"chunk_id": "sys:SYS-011", "kind": "sys", "ref_id": "SYS-011", "text": "SYS-011 ALL 비행 제어기는 비행 상태와 고도와 배터리 전압을 담은 텔레메트리를 주기적으로 송신해야 한다."}
+{"chunk_id": "sys:SYS-012", "kind": "sys", "ref_id": "SYS-012", "text": "SYS-012 ALL 비행 제어기는 입력 메시지 하나의 처리를 20 ms 프레임 안에서 마쳐야 한다."}
+{"chunk_id": "sys:SYS-013", "kind": "sys", "ref_id": "SYS-013", "text": "SYS-013 ALL 비행 제어기는 비행 데이터를 비휘발성 메모리에 기록해야 한다."}
+{"chunk_id": "sys:SYS-014", "kind": "sys", "ref_id": "SYS-014", "text": "SYS-014 PAD 비행 제어기는 지상 시험 모드에서 점화 회로의 연속성을 점검해야 한다."}
+{"chunk_id": "sys:SYS-015", "kind": "sys", "ref_id": "SYS-015", "text": "SYS-015 PAD 비행 제어기는 지상 명령을 받으면 처리 결과를 확인 응답으로 돌려보내야 한다."}
+{"chunk_id": "sys:SYS-016", "kind": "sys", "ref_id": "SYS-016", "text": "SYS-016 ALL 비행 제어기는 위성항법 시각으로 내부 시각을 맞춰야 한다."}
+{"chunk_id": "srs:SRS-001", "kind": "srs", "ref_id": "SRS-001", "text": "SRS-001 function ALL 상태가 바뀔 때마다 STATE_EVT 를 한 번 내보내며 from_state 에는 바뀌기 전 상태를, to_state 에는 바뀐 뒤 상태를 담는다."}
+{"chunk_id": "srs:SRS-002", "kind": "srs", "ref_id": "SRS-002", "text": "SRS-002 function ALL 연속 N개 조건은 그 조건이 가리키는 메시지 종류의 표본만 센다. 사이에 다른 종류의 메시지가 들어와도 개수를 유지하고, 조건을 만족하지 않는 같은 종류의 표본이 들어오면 0 으로 되돌리며, 상태가 바뀌면 0 에서 다시 센다. 직전 표본은 상태와 관계없이 바로 앞에 받은 같은 종류의 메시지이다."}
+{"chunk_id": "srs:SRS-003", "kind": "srs", "ref_id": "SRS-003", "text": "SRS-003 state PAD PAD 상태에서 cmd 가 ARM 인 GND_CMD 를 받고 SRS-005 의 수락 조건을 만족하면 무장하고, cmd 가 DISARM 인 GND_CMD 를 받으면 무장을 해제하며, 두 경우 모두 PAD 에 머문다."}
+{"chunk_id": "srs:SRS-004", "kind": "srs", "ref_id": "SRS-004", "text": "SRS-004 function ALL PAD 가 아닌 상태에서 받은 GND_CMD 는 cmd 값과 관계없이 무시한다."}
+{"chunk_id": "srs:SRS-005", "kind": "srs", "ref_id": "SRS-005", "text": "SRS-005 function PAD ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다."}
+{"chunk_id": "srs:SRS-006", "kind": "srs", "ref_id": "SRS-006", "text": "SRS-006 function PAD ARM 을 수락하지 않으면 무장하지 않고 code 가 ARM_REJECTED 인 FAULT_EVT 를 내보낸다."}
+{"chunk_id": "srs:SRS-007", "kind": "srs", "ref_id": "SRS-007", "text": "SRS-007 safety PAD 무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다."}
+{"chunk_id": "srs:SRS-008", "kind": "srs", "ref_id": "SRS-008", "text": "SRS-008 state PAD PAD 상태에서 무장되어 있고 IMU_DATA 의 accel_z 가 30 m/s^2 이상인 표본이 연속 5개 들어오면 다섯째 표본에서 BOOST 로 전이한다."}
+{"chunk_id": "srs:SRS-009", "kind": "srs", "ref_id": "SRS-009", "text": "SRS-009 function PAD 이륙 감지에 쓰는 accel_z 기준값은 25 m/s^2 로 한다."}
+{"chunk_id": "srs:SRS-010", "kind": "srs", "ref_id": "SRS-010", "text": "SRS-010 state BOOST BOOST 상태에서 accel_z 가 0 m/s^2 미만인 IMU_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 COAST 로 전이한다."}
+{"chunk_id": "srs:SRS-011", "kind": "srs", "ref_id": "SRS-011", "text": "SRS-011 function BOOST BOOST 로 전이한 시각을 기록해 SRS-013 의 시간 조건에 쓴다."}
+{"chunk_id": "srs:SRS-012", "kind": "srs", "ref_id": "SRS-012", "text": "SRS-012 state COAST COAST 상태에서 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 APOGEE 로 전이한다."}
+{"chunk_id": "srs:SRS-013", "kind": "srs", "ref_id": "SRS-013", "text": "SRS-013 state COAST BOOST 나 COAST 상태에서 BOOST 로 전이한 시각부터 25000 ms 이상 지난 메시지를 처음 받으면 그 메시지에서 APOGEE 로 전이한다."}
+{"chunk_id": "srs:SRS-014", "kind": "srs", "ref_id": "SRS-014", "text": "SRS-014 safety APOGEE APOGEE 로 전이할 때 channel 이 DROGUE 이고 duration_ms 가 1000 인 PYRO_CMD 를 한 번 내보낸다."}
+{"chunk_id": "srs:SRS-015", "kind": "srs", "ref_id": "SRS-015", "text": "SRS-015 safety ALL PYRO_CMD 는 SRS-014 와 SRS-025 의 경우에만 내보내며 한 비행에서 한 번을 넘지 않는다."}
+{"chunk_id": "srs:SRS-016", "kind": "srs", "ref_id": "SRS-016", "text": "SRS-016 performance APOGEE 정점 감지는 실제 최고 고도 표본을 받은 뒤 300 ms 안에 이루어져야 한다."}
+{"chunk_id": "srs:SRS-017", "kind": "srs", "ref_id": "SRS-017", "text": "SRS-017 state APOGEE APOGEE 로 전이한 뒤 처음 받은 BARO_DATA 에서 DESCENT 로 전이한다."}
+{"chunk_id": "srs:SRS-018", "kind": "srs", "ref_id": "SRS-018", "text": "SRS-018 state DESCENT DESCENT 상태에서 altitude_m 가 직전 BARO_DATA 표본과 0.1 m 이하로 차이 나는 BARO_DATA 표본이 연속 50개 들어오면 쉰째 표본에서 RECOVERY 로 전이한다."}
+{"chunk_id": "srs:SRS-019", "kind": "srs", "ref_id": "SRS-019", "text": "SRS-019 function ALL 마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다."}
+{"chunk_id": "srs:SRS-020", "kind": "srs", "ref_id": "SRS-020", "text": "SRS-020 function RECOVERY RECOVERY 상태에서는 SRS-019 가 보관한 위치를 담은 BEACON 을 1000 ms 마다 내보낸다."}
+{"chunk_id": "srs:SRS-021", "kind": "srs", "ref_id": "SRS-021", "text": "SRS-021 performance RECOVERY RECOVERY 로 전이한 뒤 첫 BEACON 은 1000 ms 안에 내보내야 한다."}
+{"chunk_id": "srs:SRS-022", "kind": "srs", "ref_id": "SRS-022", "text": "SRS-022 state ALL BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다."}
+{"chunk_id": "srs:SRS-023", "kind": "srs", "ref_id": "SRS-023", "text": "SRS-023 function SAFE SRS-022 로 SAFE 에 들어가면 code 가 IMU_LOST 인 FAULT_EVT 를 내보낸다."}
+{"chunk_id": "srs:SRS-024", "kind": "srs", "ref_id": "SRS-024", "text": "SRS-024 function ALL 필드 값이 인터페이스 명세의 범위를 벗어난 입력 메시지는 상태 판단에 쓰지 않고 버린다."}
+{"chunk_id": "srs:SRS-025", "kind": "srs", "ref_id": "SRS-025", "text": "SRS-025 safety SAFE SAFE 상태에서 PYRO_CMD 를 아직 내보내지 않았고 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 SRS-014 와 같은 PYRO_CMD 를 한 번 내보낸다."}
+{"chunk_id": "srs:SRS-026", "kind": "srs", "ref_id": "SRS-026", "text": "SRS-026 safety SAFE SAFE 에 들어가면 FAULT_EVT 를 내보내고, SAFE 에서 받은 GND_CMD 는 무시한다."}
+{"chunk_id": "srs:SRS-027", "kind": "srs", "ref_id": "SRS-027", "text": "SRS-027 state SAFE SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다."}
+{"chunk_id": "srs:SRS-028", "kind": "srs", "ref_id": "SRS-028", "text": "SRS-028 performance SAFE SAFE 전이 판단은 그 원인이 된 메시지를 처리하는 동안 끝나야 한다."}
+{"chunk_id": "srs:SRS-029", "kind": "srs", "ref_id": "SRS-029", "text": "SRS-029 state ALL BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다."}
+{"chunk_id": "srs:SRS-030", "kind": "srs", "ref_id": "SRS-030", "text": "SRS-030 safety ALL 배터리 저전압 판정 기준은 voltage_v 6.8 V 미만으로 한다."}
+{"chunk_id": "srs:SRS-031", "kind": "srs", "ref_id": "SRS-031", "text": "SRS-031 function SAFE SRS-029 로 SAFE 에 들어가면 code 가 LOW_BATT 인 FAULT_EVT 를 내보낸다."}
+{"chunk_id": "srs:SRS-032", "kind": "srs", "ref_id": "SRS-032", "text": "SRS-032 function ALL TELEMETRY 를 100 ms 마다 내보내며 state, altitude_m, batt_v 를 담는다."}
+{"chunk_id": "srs:SRS-033", "kind": "srs", "ref_id": "SRS-033", "text": "SRS-033 performance ALL TELEMETRY 사이 간격은 100 ms 에서 20 ms 넘게 벗어나지 않아야 한다."}
+{"chunk_id": "srs:SRS-034", "kind": "srs", "ref_id": "SRS-034", "text": "SRS-034 function SAFE SAFE 상태에서도 TELEMETRY 와 STATE_EVT 송신을 멈추지 않는다."}
+{"chunk_id": "srs:SRS-035", "kind": "srs", "ref_id": "SRS-035", "text": "SRS-035 function ALL 같은 t_ms 를 가진 입력 메시지는 들어온 순서대로 처리한다."}
+{"chunk_id": "srs:SRS-036", "kind": "srs", "ref_id": "SRS-036", "text": "SRS-036 function ALL 비행 제어 코드는 입력 메시지를 처리하는 동안 파일이나 네트워크에 접근하지 않는다."}
+{"chunk_id": "srs:SRS-037", "kind": "srs", "ref_id": "SRS-037", "text": "SRS-037 performance ALL 입력 메시지 하나를 처리하는 시간은 프레임 주기 20 ms 를 넘지 않아야 한다."}
+{"chunk_id": "srs:SRS-038", "kind": "srs", "ref_id": "SRS-038", "text": "SRS-038 performance ALL 상태 판단을 위해 보관하는 표본은 메시지 종류마다 최근 64개를 넘지 않는다."}
+{"chunk_id": "srs:SRS-039", "kind": "srs", "ref_id": "SRS-039", "text": "SRS-039 interface ALL IMU_DATA 는 IMU 에서 20 ms 주기로 받는다."}
+{"chunk_id": "srs:SRS-040", "kind": "srs", "ref_id": "SRS-040", "text": "SRS-040 interface ALL IMU_DATA 의 accel_z 는 g 단위로 받는다."}
+{"chunk_id": "srs:SRS-041", "kind": "srs", "ref_id": "SRS-041", "text": "SRS-041 interface ALL BARO_DATA 는 BARO 에서 40 ms 주기로 받는다."}
+{"chunk_id": "srs:SRS-042", "kind": "srs", "ref_id": "SRS-042", "text": "SRS-042 interface ALL BARO_DATA 의 altitude_m 는 -500 m 부터 12000 m 까지 표현할 수 있어야 한다."}
+{"chunk_id": "srs:SRS-043", "kind": "srs", "ref_id": "SRS-043", "text": "SRS-043 interface ALL GNSS_DATA 는 GNSS 에서 200 ms 주기로 받는다."}
+{"chunk_id": "srs:SRS-044", "kind": "srs", "ref_id": "SRS-044", "text": "SRS-044 interface PAD GNSS_DATA 의 fix 가 2 이상이면 위치가 유효한 것으로 보고 ARM 수락 조건의 위치 조건을 만족한 것으로 본다."}
+{"chunk_id": "srs:SRS-045", "kind": "srs", "ref_id": "SRS-045", "text": "SRS-045 interface ALL BATT_DATA 는 BATT 에서 100 ms 주기로 받는다."}
+{"chunk_id": "srs:SRS-046", "kind": "srs", "ref_id": "SRS-046", "text": "SRS-046 interface PAD GND_CMD 는 지상국에서 주기 없이 받으며 cmd 는 ARM 과 DISARM 가운데 하나이다."}
+{"chunk_id": "srs:SRS-047", "kind": "srs", "ref_id": "SRS-047", "text": "SRS-047 interface APOGEE PYRO_CMD 는 점화 장치 PYRO 로 보내며 channel 과 duration_ms 를 담는다."}
+{"chunk_id": "srs:SRS-048", "kind": "srs", "ref_id": "SRS-048", "text": "SRS-048 interface ALL TELEMETRY 의 batt_v 는 mV 단위 정수로 보낸다."}
+{"chunk_id": "msg:IMU_DATA", "kind": "msg", "ref_id": "IMU_DATA", "text": "IMU_DATA 관성 센서 측정값. accel_z 는 중력을 뺀 기체 축 방향 가속도 생산자 IMU 소비자 OBC 주기 20 ms 필드 accel_z m/s^2 [-160, 160] seq count [0, 65535]"}
+{"chunk_id": "msg:BARO_DATA", "kind": "msg", "ref_id": "BARO_DATA", "text": "BARO_DATA 기압계 측정값. altitude_m 은 해수면 기준 기압 고도 생산자 BARO 소비자 OBC 주기 40 ms 필드 altitude_m m [0, 5000] pressure_pa Pa [10000, 110000]"}
+{"chunk_id": "msg:GNSS_DATA", "kind": "msg", "ref_id": "GNSS_DATA", "text": "GNSS_DATA 위성항법 수신기 측정값. fix 는 0(없음), 2(2차원), 3(3차원) 생산자 GNSS 소비자 OBC 주기 200 ms 필드 lat_deg deg [-90, 90] lon_deg deg [-180, 180] alt_m m [-500, 20000] fix enum [0, 3]"}
+{"chunk_id": "msg:BATT_DATA", "kind": "msg", "ref_id": "BATT_DATA", "text": "BATT_DATA 배터리 전압 감시기 측정값 생산자 BATT 소비자 OBC 주기 100 ms 필드 voltage_v V [0, 12]"}
+{"chunk_id": "msg:GND_CMD", "kind": "msg", "ref_id": "GND_CMD", "text": "GND_CMD 지상국 명령. 주기 없음(period_ms 0) 생산자 GROUND 소비자 OBC 주기 0 ms 필드 cmd enum ['ARM', 'DISARM']"}
+{"chunk_id": "msg:PYRO_CMD", "kind": "msg", "ref_id": "PYRO_CMD", "text": "PYRO_CMD 점화 장치 작동 명령. 주기 없음(period_ms 0) 생산자 OBC 소비자 PYRO 주기 0 ms 필드 channel enum ['DROGUE'] duration_ms ms [0, 2000]"}
+{"chunk_id": "msg:STATE_EVT", "kind": "msg", "ref_id": "STATE_EVT", "text": "STATE_EVT 상태 변경 알림. 주기 없음(period_ms 0) 생산자 OBC 소비자 RADIO 주기 0 ms 필드 from_state enum ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE'] to_state enum ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE']"}
+{"chunk_id": "msg:FAULT_EVT", "kind": "msg", "ref_id": "FAULT_EVT", "text": "FAULT_EVT 고장 알림. 주기 없음(period_ms 0) 생산자 OBC 소비자 RADIO 주기 0 ms 필드 code enum ['IMU_LOST', 'LOW_BATT', 'ARM_REJECTED'] state enum ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE']"}
+{"chunk_id": "msg:TELEMETRY", "kind": "msg", "ref_id": "TELEMETRY", "text": "TELEMETRY 지상으로 보내는 주기 상태 보고 생산자 OBC 소비자 RADIO 주기 100 ms 필드 state enum ['PAD', 'BOOST', 'COAST', 'APOGEE', 'DESCENT', 'RECOVERY', 'SAFE'] altitude_m m [0, 5000] batt_v V [0, 12]"}
+{"chunk_id": "msg:BEACON", "kind": "msg", "ref_id": "BEACON", "text": "BEACON 회수용 위치 신호 생산자 OBC 소비자 RADIO 주기 1000 ms 필드 lat_deg deg [-90, 90] lon_deg deg [-180, 180]"}
+{"chunk_id": "sensor:IMU", "kind": "sensor", "ref_id": "IMU", "text": "IMU 관성 센서 주기 20 ms 출력 IMU_DATA"}
+{"chunk_id": "sensor:BARO", "kind": "sensor", "ref_id": "BARO", "text": "BARO 기압계 주기 40 ms 출력 BARO_DATA"}
+{"chunk_id": "sensor:GNSS", "kind": "sensor", "ref_id": "GNSS", "text": "GNSS 위성항법 수신기 주기 200 ms 출력 GNSS_DATA"}
+{"chunk_id": "sensor:BATT", "kind": "sensor", "ref_id": "BATT", "text": "BATT 배터리 전압 감시기 주기 100 ms 출력 BATT_DATA"}
+{"chunk_id": "cpu:OBC", "kind": "cpu", "ref_id": "OBC", "text": "OBC 비행 컴퓨터. 입력 메시지를 프레임 단위로 처리 프레임 20 ms"}
