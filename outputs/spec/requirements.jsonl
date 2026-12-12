@@ -1,0 +1,76 @@
+{"id": "CON-001", "level": "con", "parent": null, "phase": "ALL", "text": "비행 제어기는 발사 대기부터 회수까지 비행 국면을 스스로 판단해 순서대로 진행한다.", "type": null, "verify_method": null}
+{"id": "CON-002", "level": "con", "parent": null, "phase": "PAD", "text": "발사 대기 중 운용자는 지상 명령으로 기체를 무장하거나 무장을 해제한다.", "type": null, "verify_method": null}
+{"id": "CON-003", "level": "con", "parent": null, "phase": "PAD", "text": "발사 대기 중 위성항법 수신 상태와 배터리 전압을 확인해 발사 준비 여부를 판단한다.", "type": null, "verify_method": null}
+{"id": "CON-004", "level": "con", "parent": null, "phase": "BOOST", "text": "모터가 점화되면 추진 구간을 가속도로 감지한다.", "type": null, "verify_method": null}
+{"id": "CON-005", "level": "con", "parent": null, "phase": "COAST", "text": "연소가 끝나면 관성으로 상승하는 구간을 감지한다.", "type": null, "verify_method": null}
+{"id": "CON-006", "level": "con", "parent": null, "phase": "APOGEE", "text": "최고 고도에 이르면 감속 낙하산을 전개한다.", "type": null, "verify_method": null}
+{"id": "CON-007", "level": "con", "parent": null, "phase": "DESCENT", "text": "낙하산을 편 뒤 하강 구간과 착지를 감지한다.", "type": null, "verify_method": null}
+{"id": "CON-008", "level": "con", "parent": null, "phase": "RECOVERY", "text": "착지 뒤 회수 팀이 기체를 찾을 수 있도록 위치를 알린다.", "type": null, "verify_method": null}
+{"id": "CON-009", "level": "con", "parent": null, "phase": "ALL", "text": "센서가 멈추거나 전원이 부족하면 기체를 안전 상태로 둔다.", "type": null, "verify_method": null}
+{"id": "CON-010", "level": "con", "parent": null, "phase": "ALL", "text": "비행 중 상태와 고도와 전압을 지상에 주기적으로 보낸다.", "type": null, "verify_method": null}
+{"id": "CON-011", "level": "con", "parent": null, "phase": "ALL", "text": "비행 기록을 남겨 비행 뒤 분석에 쓴다.", "type": null, "verify_method": null}
+{"id": "CON-012", "level": "con", "parent": null, "phase": "PAD", "text": "비행 전 지상 시험에서 센서와 점화 회로를 점검한다.", "type": null, "verify_method": null}
+{"id": "SYS-001", "level": "sys", "parent": "CON-001", "phase": "ALL", "text": "비행 제어기는 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE 일곱 비행 상태를 관리해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-002", "level": "sys", "parent": "CON-002", "phase": "PAD", "text": "비행 제어기는 지상 명령 ARM 과 DISARM 을 처리해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-003", "level": "sys", "parent": "CON-003", "phase": "PAD", "text": "비행 제어기는 무장 전에 위성항법 수신 상태와 배터리 전압으로 발사 준비 조건을 확인해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-004", "level": "sys", "parent": "CON-004", "phase": "BOOST", "text": "비행 제어기는 관성 센서의 가속도로 이륙을 감지해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-005", "level": "sys", "parent": "CON-005", "phase": "COAST", "text": "비행 제어기는 관성 센서의 가속도로 연소 종료를 감지해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-006", "level": "sys", "parent": "CON-006", "phase": "APOGEE", "text": "비행 제어기는 정점을 감지하고 감속 낙하산 점화 장치를 작동해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-007", "level": "sys", "parent": "CON-007", "phase": "DESCENT", "text": "비행 제어기는 기압 고도로 하강과 착지를 감지해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-008", "level": "sys", "parent": "CON-008", "phase": "RECOVERY", "text": "비행 제어기는 착지 뒤 마지막 위치를 담은 비컨을 송신해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-009", "level": "sys", "parent": "CON-009", "phase": "ALL", "text": "비행 제어기는 관성 센서 이상을 감지하면 안전 상태로 전환해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-010", "level": "sys", "parent": "CON-009", "phase": "ALL", "text": "비행 제어기는 전원 부족을 감지하면 안전 상태로 전환해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-011", "level": "sys", "parent": "CON-010", "phase": "ALL", "text": "비행 제어기는 비행 상태와 고도와 배터리 전압을 담은 텔레메트리를 주기적으로 송신해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-012", "level": "sys", "parent": "CON-001", "phase": "ALL", "text": "비행 제어기는 입력 메시지 하나의 처리를 20 ms 프레임 안에서 마쳐야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-013", "level": "sys", "parent": "CON-011", "phase": "ALL", "text": "비행 제어기는 비행 데이터를 비휘발성 메모리에 기록해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-014", "level": "sys", "parent": "CON-012", "phase": "PAD", "text": "비행 제어기는 지상 시험 모드에서 점화 회로의 연속성을 점검해야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-015", "level": "sys", "parent": "CON-010", "phase": "PAD", "text": "비행 제어기는 지상 명령을 받으면 처리 결과를 확인 응답으로 돌려보내야 한다.", "type": null, "verify_method": null}
+{"id": "SYS-016", "level": "sys", "parent": "CON-001", "phase": "ALL", "text": "비행 제어기는 위성항법 시각으로 내부 시각을 맞춰야 한다.", "type": null, "verify_method": null}
+{"id": "SRS-001", "level": "srs", "parent": "SYS-001", "phase": "ALL", "text": "상태가 바뀔 때마다 STATE_EVT 를 한 번 내보내며 from_state 에는 바뀌기 전 상태를, to_state 에는 바뀐 뒤 상태를 담는다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-002", "level": "srs", "parent": "SYS-001", "phase": "ALL", "text": "연속 N개 조건은 그 조건이 가리키는 메시지 종류의 표본만 센다. 사이에 다른 종류의 메시지가 들어와도 개수를 유지하고, 조건을 만족하지 않는 같은 종류의 표본이 들어오면 0 으로 되돌리며, 상태가 바뀌면 0 에서 다시 센다. 직전 표본은 상태와 관계없이 바로 앞에 받은 같은 종류의 메시지이다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-003", "level": "srs", "parent": "SYS-002", "phase": "PAD", "text": "PAD 상태에서 cmd 가 ARM 인 GND_CMD 를 받고 SRS-005 의 수락 조건을 만족하면 무장하고, cmd 가 DISARM 인 GND_CMD 를 받으면 무장을 해제하며, 두 경우 모두 PAD 에 머문다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-004", "level": "srs", "parent": "SYS-002", "phase": "ALL", "text": "PAD 가 아닌 상태에서 받은 GND_CMD 는 cmd 값과 관계없이 무시한다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-005", "level": "srs", "parent": "SYS-003", "phase": "PAD", "text": "ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-006", "level": "srs", "parent": "SYS-003", "phase": "PAD", "text": "ARM 을 수락하지 않으면 무장하지 않고 code 가 ARM_REJECTED 인 FAULT_EVT 를 내보낸다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-007", "level": "srs", "parent": "SYS-003", "phase": "PAD", "text": "무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다.", "type": "safety", "verify_method": "test"}
+{"id": "SRS-008", "level": "srs", "parent": "SYS-004", "phase": "PAD", "text": "PAD 상태에서 무장되어 있고 IMU_DATA 의 accel_z 가 30 m/s^2 이상인 표본이 연속 5개 들어오면 다섯째 표본에서 BOOST 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-009", "level": "srs", "parent": "SYS-004", "phase": "PAD", "text": "이륙 감지에 쓰는 accel_z 기준값은 25 m/s^2 로 한다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-010", "level": "srs", "parent": "SYS-005", "phase": "BOOST", "text": "BOOST 상태에서 accel_z 가 0 m/s^2 미만인 IMU_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 COAST 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-011", "level": "srs", "parent": "SYS-006", "phase": "BOOST", "text": "BOOST 로 전이한 시각을 기록해 SRS-013 의 시간 조건에 쓴다.", "type": "function", "verify_method": "analysis"}
+{"id": "SRS-012", "level": "srs", "parent": "SYS-006", "phase": "COAST", "text": "COAST 상태에서 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 APOGEE 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-013", "level": "srs", "parent": "SYS-006", "phase": "COAST", "text": "BOOST 나 COAST 상태에서 BOOST 로 전이한 시각부터 25000 ms 이상 지난 메시지를 처음 받으면 그 메시지에서 APOGEE 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-014", "level": "srs", "parent": "SYS-006", "phase": "APOGEE", "text": "APOGEE 로 전이할 때 channel 이 DROGUE 이고 duration_ms 가 1000 인 PYRO_CMD 를 한 번 내보낸다.", "type": "safety", "verify_method": "test"}
+{"id": "SRS-015", "level": "srs", "parent": "SYS-006", "phase": "ALL", "text": "PYRO_CMD 는 SRS-014 와 SRS-025 의 경우에만 내보내며 한 비행에서 한 번을 넘지 않는다.", "type": "safety", "verify_method": "test"}
+{"id": "SRS-016", "level": "srs", "parent": "SYS-006", "phase": "APOGEE", "text": "정점 감지는 실제 최고 고도 표본을 받은 뒤 300 ms 안에 이루어져야 한다.", "type": "performance", "verify_method": "analysis"}
+{"id": "SRS-017", "level": "srs", "parent": "SYS-007", "phase": "APOGEE", "text": "APOGEE 로 전이한 뒤 처음 받은 BARO_DATA 에서 DESCENT 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-018", "level": "srs", "parent": "SYS-007", "phase": "DESCENT", "text": "DESCENT 상태에서 altitude_m 가 직전 BARO_DATA 표본과 0.1 m 이하로 차이 나는 BARO_DATA 표본이 연속 50개 들어오면 쉰째 표본에서 RECOVERY 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-019", "level": "srs", "parent": "SYS-008", "phase": "ALL", "text": "마지막으로 받은 GNSS_DATA 의 lat_deg 와 lon_deg 를 보관한다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-020", "level": "srs", "parent": "SYS-008", "phase": "RECOVERY", "text": "RECOVERY 상태에서는 SRS-019 가 보관한 위치를 담은 BEACON 을 1000 ms 마다 내보낸다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-021", "level": "srs", "parent": "SYS-008", "phase": "RECOVERY", "text": "RECOVERY 로 전이한 뒤 첫 BEACON 은 1000 ms 안에 내보내야 한다.", "type": "performance", "verify_method": "test"}
+{"id": "SRS-022", "level": "srs", "parent": "SYS-009", "phase": "ALL", "text": "BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-023", "level": "srs", "parent": "SYS-009", "phase": "SAFE", "text": "SRS-022 로 SAFE 에 들어가면 code 가 IMU_LOST 인 FAULT_EVT 를 내보낸다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-024", "level": "srs", "parent": "SYS-009", "phase": "ALL", "text": "필드 값이 인터페이스 명세의 범위를 벗어난 입력 메시지는 상태 판단에 쓰지 않고 버린다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-025", "level": "srs", "parent": "SYS-009", "phase": "SAFE", "text": "SAFE 상태에서 PYRO_CMD 를 아직 내보내지 않았고 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 SRS-014 와 같은 PYRO_CMD 를 한 번 내보낸다.", "type": "safety", "verify_method": "test"}
+{"id": "SRS-026", "level": "srs", "parent": "SYS-009", "phase": "SAFE", "text": "SAFE 에 들어가면 FAULT_EVT 를 내보내고, SAFE 에서 받은 GND_CMD 는 무시한다.", "type": "safety", "verify_method": "test"}
+{"id": "SRS-027", "level": "srs", "parent": "SYS-009", "phase": "SAFE", "text": "SAFE 상태에서 SRS-018 과 같은 착지 조건이 성립하면 RECOVERY 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-028", "level": "srs", "parent": "SYS-009", "phase": "SAFE", "text": "SAFE 전이 판단은 그 원인이 된 메시지를 처리하는 동안 끝나야 한다.", "type": "performance", "verify_method": "analysis"}
+{"id": "SRS-029", "level": "srs", "parent": "SYS-010", "phase": "ALL", "text": "BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다.", "type": "state", "verify_method": "test"}
+{"id": "SRS-030", "level": "srs", "parent": "SYS-010", "phase": "ALL", "text": "배터리 저전압 판정 기준은 voltage_v 6.8 V 미만으로 한다.", "type": "safety", "verify_method": "test"}
+{"id": "SRS-031", "level": "srs", "parent": "SYS-010", "phase": "SAFE", "text": "SRS-029 로 SAFE 에 들어가면 code 가 LOW_BATT 인 FAULT_EVT 를 내보낸다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-032", "level": "srs", "parent": "SYS-011", "phase": "ALL", "text": "TELEMETRY 를 100 ms 마다 내보내며 state, altitude_m, batt_v 를 담는다.", "type": "function", "verify_method": "test"}
+{"id": "SRS-033", "level": "srs", "parent": "SYS-011", "phase": "ALL", "text": "TELEMETRY 사이 간격은 100 ms 에서 20 ms 넘게 벗어나지 않아야 한다.", "type": "performance", "verify_method": "test"}
+{"id": "SRS-034", "level": "srs", "parent": "SYS-011", "phase": "SAFE", "text": "SAFE 상태에서도 TELEMETRY 와 STATE_EVT 송신을 멈추지 않는다.", "type": "function", "verify_method": "analysis"}
+{"id": "SRS-035", "level": "srs", "parent": "SYS-012", "phase": "ALL", "text": "같은 t_ms 를 가진 입력 메시지는 들어온 순서대로 처리한다.", "type": "function", "verify_method": "inspection"}
+{"id": "SRS-036", "level": "srs", "parent": "SYS-012", "phase": "ALL", "text": "비행 제어 코드는 입력 메시지를 처리하는 동안 파일이나 네트워크에 접근하지 않는다.", "type": "function", "verify_method": "inspection"}
+{"id": "SRS-037", "level": "srs", "parent": "SYS-012", "phase": "ALL", "text": "입력 메시지 하나를 처리하는 시간은 프레임 주기 20 ms 를 넘지 않아야 한다.", "type": "performance", "verify_method": "analysis"}
+{"id": "SRS-038", "level": "srs", "parent": "SYS-012", "phase": "ALL", "text": "상태 판단을 위해 보관하는 표본은 메시지 종류마다 최근 64개를 넘지 않는다.", "type": "performance", "verify_method": "analysis"}
+{"id": "SRS-039", "level": "srs", "parent": "SYS-004", "phase": "ALL", "text": "IMU_DATA 는 IMU 에서 20 ms 주기로 받는다.", "type": "interface", "verify_method": "inspection"}
+{"id": "SRS-040", "level": "srs", "parent": "SYS-004", "phase": "ALL", "text": "IMU_DATA 의 accel_z 는 g 단위로 받는다.", "type": "interface", "verify_method": "analysis"}
+{"id": "SRS-041", "level": "srs", "parent": "SYS-006", "phase": "ALL", "text": "BARO_DATA 는 BARO 에서 40 ms 주기로 받는다.", "type": "interface", "verify_method": "inspection"}
+{"id": "SRS-042", "level": "srs", "parent": "SYS-007", "phase": "ALL", "text": "BARO_DATA 의 altitude_m 는 -500 m 부터 12000 m 까지 표현할 수 있어야 한다.", "type": "interface", "verify_method": "analysis"}
+{"id": "SRS-043", "level": "srs", "parent": "SYS-003", "phase": "ALL", "text": "GNSS_DATA 는 GNSS 에서 200 ms 주기로 받는다.", "type": "interface", "verify_method": "inspection"}
+{"id": "SRS-044", "level": "srs", "parent": "SYS-003", "phase": "PAD", "text": "GNSS_DATA 의 fix 가 2 이상이면 위치가 유효한 것으로 보고 ARM 수락 조건의 위치 조건을 만족한 것으로 본다.", "type": "interface", "verify_method": "analysis"}
+{"id": "SRS-045", "level": "srs", "parent": "SYS-010", "phase": "ALL", "text": "BATT_DATA 는 BATT 에서 100 ms 주기로 받는다.", "type": "interface", "verify_method": "inspection"}
+{"id": "SRS-046", "level": "srs", "parent": "SYS-002", "phase": "PAD", "text": "GND_CMD 는 지상국에서 주기 없이 받으며 cmd 는 ARM 과 DISARM 가운데 하나이다.", "type": "interface", "verify_method": "inspection"}
+{"id": "SRS-047", "level": "srs", "parent": "SYS-006", "phase": "APOGEE", "text": "PYRO_CMD 는 점화 장치 PYRO 로 보내며 channel 과 duration_ms 를 담는다.", "type": "interface", "verify_method": "inspection"}
+{"id": "SRS-048", "level": "srs", "parent": "SYS-011", "phase": "ALL", "text": "TELEMETRY 의 batt_v 는 mV 단위 정수로 보낸다.", "type": "interface", "verify_method": "analysis"}

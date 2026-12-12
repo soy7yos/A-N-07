@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "detail": "CSV 3개, yaml 2개",
+      "name": "files_readable",
+      "passed": true
+    },
+    {
+      "detail": "76건 모두 고유",
+      "name": "unique_ids",
+      "passed": true
+    },
+    {
+      "detail": "모든 부모가 존재",
+      "name": "parents_exist",
+      "passed": true
+    },
+    {
+      "detail": "5가지 값 안",
+      "name": "type_values",
+      "passed": true
+    },
+    {
+      "detail": "3가지 값 안",
+      "name": "verify_method_values",
+      "passed": true
+    },
+    {
+      "detail": "모든 필드에 단위·범위",
+      "name": "field_unit_range",
+      "passed": true
+    },
+    {
+      "detail": "모두 20ms의 정수배",
+      "name": "sensor_period",
+      "passed": true
+    },
+    {
+      "detail": "con=12 sys=16 srs=48 messages=10 sensors=4",
+      "name": "counts",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "con": 12,
+    "messages": 10,
+    "sensors": 4,
+    "srs": 48,
+    "sys": 16
+  },
+  "passed": true
+}

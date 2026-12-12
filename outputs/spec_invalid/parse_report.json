@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "detail": "CSV 3개, yaml 2개",
+      "name": "files_readable",
+      "passed": true
+    },
+    {
+      "detail": "중복 ['SRS-012']",
+      "name": "unique_ids",
+      "passed": false
+    },
+    {
+      "detail": "없는 부모 ['SRS-020->SYS-099']",
+      "name": "parents_exist",
+      "passed": false
+    },
+    {
+      "detail": "알 수 없는 type ['SRS-034=hazard']",
+      "name": "type_values",
+      "passed": false
+    },
+    {
+      "detail": "3가지 값 안",
+      "name": "verify_method_values",
+      "passed": true
+    },
+    {
+      "detail": "없음 ['BATT_DATA.voltage_v:unit']",
+      "name": "field_unit_range",
+      "passed": false
+    },
+    {
+      "detail": "모두 20ms의 정수배",
+      "name": "sensor_period",
+      "passed": true
+    },
+    {
+      "detail": "con=12 sys=16 srs=48 messages=10 sensors=4",
+      "name": "counts",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "con": 12,
+    "messages": 10,
+    "sensors": 4,
+    "srs": 48,
+    "sys": 16
+  },
+  "passed": false
+}

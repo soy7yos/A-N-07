@@ -1,0 +1,22 @@
+$ python -m avspec.parse --input spec_pkg --output outputs/spec
+[Pass] files_readable: CSV 3개, yaml 2개
+[Pass] unique_ids: 76건 모두 고유
+[Pass] parents_exist: 모든 부모가 존재
+[Pass] type_values: 5가지 값 안
+[Pass] verify_method_values: 3가지 값 안
+[Pass] field_unit_range: 모든 필드에 단위·범위
+[Pass] sensor_period: 모두 20ms의 정수배
+[Pass] counts: con=12 sys=16 srs=48 messages=10 sensors=4
+exit=0
+
+$ python -m avspec.parse --input spec_pkg_invalid --output outputs/spec_invalid
+[Pass] files_readable: CSV 3개, yaml 2개
+[Fail] unique_ids: 중복 ['SRS-012']
+[Fail] parents_exist: 없는 부모 ['SRS-020->SYS-099']
+[Fail] type_values: 알 수 없는 type ['SRS-034=hazard']
+[Pass] verify_method_values: 3가지 값 안
+[Fail] field_unit_range: 없음 ['BATT_DATA.voltage_v:unit']
+[Pass] sensor_period: 모두 20ms의 정수배
+[Pass] counts: con=12 sys=16 srs=48 messages=10 sensors=4
+exit=1
+
