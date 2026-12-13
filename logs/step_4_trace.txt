@@ -1,0 +1,22 @@
+$ python -m avtrace.build --spec outputs/spec --arch outputs/arch --output outputs/trace
+rows=48 linked=16 uncovered=4 untested=28
+exit=0
+
+$ python -m avtrace.classify --spec outputs/spec --search outputs/search_dev --arch outputs/arch --output outputs/trace
+errors=10 검색 실패=4 요구사항 누락=4 추론 오류=2
+exit=0
+
+$ Get-FileHash outputs/trace/*.csv  (두 번 실행 뒤)
+6F6FF34D1ADE52E5E55227EAA4D5C04E1BE9AA1B5B5664746F83AA2C0FA6C002  error_log.csv
+E0777668F5FBDB58DE23FFAEC695AA05BCD1EEABD8DAB095CFEEA5090C68F7FE  trace_matrix.csv
+$ python -m avtrace.check --spec outputs/spec --arch outputs/arch --output outputs/trace
+requirements=48 linked=44 uncovered=4 unrefined=4 conflicts=7 interface_mismatches=3
+exit=0
+
+$ Get-FileHash outputs/trace/*  (두 번 실행 뒤)
+6F6FF34D1ADE52E5E55227EAA4D5C04E1BE9AA1B5B5664746F83AA2C0FA6C002  error_log.csv
+E0777668F5FBDB58DE23FFAEC695AA05BCD1EEABD8DAB095CFEEA5090C68F7FE  trace_matrix.csv
+FC80F4B4F3ABD5BEFA026AC4FD5FE7930A0E793989D22D3F779EFB93CDF3C457  trace_report.json
+
+$ python -m pytest tests -q
+9 passed in 1.91s

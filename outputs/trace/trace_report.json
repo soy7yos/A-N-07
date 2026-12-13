@@ -1,0 +1,125 @@
+{
+ "conflicts": [
+  {
+   "parameter": "voltage_v",
+   "req_a": "SRS-005",
+   "req_b": "SRS-029",
+   "value_a": [
+    7.0
+   ],
+   "value_b": [
+    6.6
+   ]
+  },
+  {
+   "parameter": "voltage_v",
+   "req_a": "SRS-005",
+   "req_b": "SRS-030",
+   "value_a": [
+    7.0
+   ],
+   "value_b": [
+    6.8
+   ]
+  },
+  {
+   "parameter": "accel_z",
+   "req_a": "SRS-008",
+   "req_b": "SRS-009",
+   "value_a": [
+    30.0
+   ],
+   "value_b": [
+    25.0
+   ]
+  },
+  {
+   "parameter": "accel_z",
+   "req_a": "SRS-008",
+   "req_b": "SRS-010",
+   "value_a": [
+    30.0
+   ],
+   "value_b": [
+    0.0
+   ]
+  },
+  {
+   "parameter": "accel_z",
+   "req_a": "SRS-009",
+   "req_b": "SRS-010",
+   "value_a": [
+    25.0
+   ],
+   "value_b": [
+    0.0
+   ]
+  },
+  {
+   "parameter": "altitude_m",
+   "req_a": "SRS-018",
+   "req_b": "SRS-042",
+   "value_a": [
+    0.1
+   ],
+   "value_b": [
+    -500.0,
+    12000.0
+   ]
+  },
+  {
+   "parameter": "voltage_v",
+   "req_a": "SRS-029",
+   "req_b": "SRS-030",
+   "value_a": [
+    6.6
+   ],
+   "value_b": [
+    6.8
+   ]
+  }
+ ],
+ "interface_mismatches": [
+  {
+   "detail": "단위 m/s^2 vs g",
+   "field": "accel_z",
+   "message_id": "IMU_DATA",
+   "source_a": "interfaces.yaml",
+   "source_b": "SRS-040"
+  },
+  {
+   "detail": "범위 [0, 5000] vs [-500, 12000]",
+   "field": "altitude_m",
+   "message_id": "BARO_DATA",
+   "source_a": "interfaces.yaml",
+   "source_b": "SRS-042"
+  },
+  {
+   "detail": "단위 V vs mV",
+   "field": "batt_v",
+   "message_id": "TELEMETRY",
+   "source_a": "interfaces.yaml",
+   "source_b": "SRS-048"
+  }
+ ],
+ "summary": {
+  "conflicts": 7,
+  "interface_mismatches": 3,
+  "linked": 44,
+  "requirements": 48,
+  "uncovered": 4,
+  "unrefined": 4
+ },
+ "uncovered_requirements": [
+  "SRS-011",
+  "SRS-015",
+  "SRS-024",
+  "SRS-048"
+ ],
+ "unrefined_requirements": [
+  "SYS-013",
+  "SYS-014",
+  "SYS-015",
+  "SYS-016"
+ ]
+}

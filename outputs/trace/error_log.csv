@@ -1,0 +1,11 @@
+error_id,artifact_id,error_type,evidence,detected_by
+E-001,Q-DEV-27,검색 실패,"정답 ['SRS-010'] 이 상위 5개 ['CON-004', 'SRS-001', 'CON-007', 'CON-005', 'SRS-002'] 에 없음",rule
+E-002,Q-DEV-28,검색 실패,"정답 ['SRS-012'] 이 상위 5개 ['SRS-007', 'SRS-002', 'SRS-044', 'CON-003', 'SYS-003'] 에 없음",rule
+E-003,Q-DEV-29,검색 실패,"정답 ['SRS-018'] 이 상위 5개 ['SRS-038', 'SRS-028', 'SRS-024', 'CON-001', 'SRS-037'] 에 없음",rule
+E-004,Q-DEV-30,검색 실패,"정답 ['SRS-029'] 이 상위 5개 ['CON-009', 'SYS-010', 'SYS-013', 'SYS-011', 'SYS-007'] 에 없음",rule
+E-005,SRS-011,요구사항 누락,어떤 기능·구성요소의 req_ids에도 없음,rule
+E-006,SRS-015,요구사항 누락,어떤 기능·구성요소의 req_ids에도 없음,rule
+E-007,SRS-024,요구사항 누락,어떤 기능·구성요소의 req_ids에도 없음,rule
+E-008,SRS-048,요구사항 누락,어떤 기능·구성요소의 req_ids에도 없음,rule
+E-009,arch-fn-SYS-001#1,추론 오류,근거 청크에 없는 요구사항 ['SRS-002'],rule
+E-010,arch-fn-SYS-011-gap#2,추론 오류,"근거 청크에 없는 요구사항 ['SRS-048', 'SRS-048', 'SRS-048']",rule
