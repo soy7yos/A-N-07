@@ -1,0 +1,89 @@
+{
+ "prompt_sha256": "7c806b5e3350919e215a9d61142b940d420e0343f72581fc9ab26a3a10e2fb47",
+ "request": {
+  "format": {
+   "properties": {
+    "functions": {
+     "items": {
+      "properties": {
+       "evidence_chunks": {
+        "items": {
+         "enum": [
+          "srs:SRS-001",
+          "srs:SRS-002",
+          "srs:SRS-022",
+          "srs:SRS-029",
+          "sys:SYS-001"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       "inputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "name": {
+        "type": "string"
+       },
+       "outputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "req_ids": {
+        "items": {
+         "enum": [
+          "SRS-001",
+          "SRS-002"
+         ],
+         "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array"
+       }
+      },
+      "required": [
+       "name",
+       "req_ids",
+       "inputs",
+       "outputs",
+       "evidence_chunks"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "functions"
+   ],
+   "type": "object"
+  },
+  "messages": [
+   {
+    "content": "당신은 소형 로켓 비행 제어 소프트웨어의 아키텍트입니다. 주어진 청크만 근거로, 상위 요구사항을 실현하는 논리 기능을 제안하세요. 기능 하나는 SRS 1~3건을 묶고, 청크에 나온 SRS가 모두 어느 기능엔가 인용되게 합니다. req_ids에는 SRS ID를, evidence_chunks에는 그 SRS가 담긴 청크의 chunk_id를 적습니다. name은 짧은 한국어, inputs·outputs는 메시지 ID나 내부 데이터 이름입니다. JSON만 답하세요.",
+    "role": "system"
+   },
+   {
+    "content": "상위 요구사항 SYS-001: 비행 제어기는 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE 일곱 비행 상태를 관리해야 한다.\n\n청크:\n[srs:SRS-001] SRS-001 function ALL 상태가 바뀔 때마다 STATE_EVT 를 한 번 내보내며 from_state 에는 바뀌기 전 상태를, to_state 에는 바뀐 뒤 상태를 담는다.\n[srs:SRS-002] SRS-002 function ALL 연속 N개 조건은 그 조건이 가리키는 메시지 종류의 표본만 센다. 사이에 다른 종류의 메시지가 들어와도 개수를 유지하고, 조건을 만족하지 않는 같은 종류의 표본이 들어오면 0 으로 되돌리며, 상태가 바뀌면 0 에서 다시 센다. 직전 표본은 상태와 관계없이 바로 앞에 받은 같은 종류의 메시지이다.\n[sys:SYS-001] SYS-001 ALL 비행 제어기는 PAD, BOOST, COAST, APOGEE, DESCENT, RECOVERY, SAFE 일곱 비행 상태를 관리해야 한다.\n[srs:SRS-022] SRS-022 state ALL BOOST, COAST, APOGEE, DESCENT 상태에서 마지막 IMU_DATA 를 받은 시각보다 200 ms 를 넘겨 지난 메시지를 받으면 그 메시지에서 SAFE 로 전이한다.\n[srs:SRS-029] SRS-029 state ALL BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen2.5:7b",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "seed": 42,
+   "temperature": 0
+  },
+  "stream": false
+ },
+ "response": "{\n  \"functions\": [\n    {\n      \"name\": \"비행상태변경\",\n      \"req_ids\": [\"SRS-001\", \"SRS-002\", \"SRS-001\"],\n      \"inputs\": [\"from_state\", \"to_state\"],\n      \"outputs\": [\"STATE_EVT\"],\n      \"evidence_chunks\": [\"srs:SRS-001\", \"srs:SRS-002\", \"sys:SYS-001\"]\n    },\n    {\n      \"name\": \"비행상태전이\",\n      \"req_ids\": [\"SRS-001\", \"SRS-002\", \"SRS-001\"],\n      \"inputs\": [\"state\", \"last_imu_time\", \"voltage_v\", \"batt_data_samples\"],\n      \"outputs\": [],\n      \"evidence_chunks\": [\"srs:SRS-001\", \"srs:SRS-022\", \"srs:SRS-029\"]\n    }\n  ]\n}"
+}

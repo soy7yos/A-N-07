@@ -1,0 +1,82 @@
+[
+ {
+  "call_id": "arch-fn-SYS-001",
+  "element": {
+   "evidence_chunks": [
+    "srs:SRS-001",
+    "srs:SRS-022",
+    "srs:SRS-029"
+   ],
+   "inputs": [
+    "state",
+    "last_imu_time",
+    "voltage_v",
+    "batt_data_samples"
+   ],
+   "name": "비행상태전이",
+   "outputs": [],
+   "req_ids": [
+    "SRS-001",
+    "SRS-002",
+    "SRS-001"
+   ]
+  },
+  "kind": "function",
+  "reasons": [
+   "근거 청크에 없는 요구사항 ['SRS-002']"
+  ]
+ },
+ {
+  "call_id": "arch-fn-SYS-011-gap",
+  "element": {
+   "evidence_chunks": [
+    "sys:SYS-011",
+    "sys:SYS-011",
+    "con:CON-010"
+   ],
+   "inputs": [
+    "비행 상태",
+    "고도",
+    "배터리 전압"
+   ],
+   "name": "텔레메트리 송신",
+   "outputs": [
+    "텔레메트리 데이터 패킷"
+   ],
+   "req_ids": [
+    "SRS-048",
+    "SRS-048",
+    "SRS-048"
+   ]
+  },
+  "kind": "function",
+  "reasons": [
+   "근거 청크에 없는 요구사항 ['SRS-048', 'SRS-048', 'SRS-048']"
+  ]
+ },
+ {
+  "call_id": "arch-lc",
+  "element": {
+   "consumes": [
+    "IMU_DATA",
+    "BARO_DATA",
+    "GNSS_DATA",
+    "BATT_DATA"
+   ],
+   "function_ids": [
+    "FN-0221",
+    "FN-0251",
+    "FN-0291",
+    "FN-0451"
+   ],
+   "name": "안전상태관리",
+   "produces": [
+    "FAULT_EVT"
+   ]
+  },
+  "kind": "component",
+  "reasons": [
+   "새로 담은 기능 없음"
+  ]
+ }
+]

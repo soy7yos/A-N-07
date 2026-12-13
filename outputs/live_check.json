@@ -1,0 +1,25 @@
+{
+  "only_in_first": [
+    "FN-0351",
+    "FN-0381",
+    "LC-0011",
+    "LC-0031",
+    "LC-0221"
+  ],
+  "only_in_second": [
+    "FN-0351",
+    "FN-0361",
+    "LC-0011",
+    "LC-0121"
+  ],
+  "runs": 2,
+  "schema_failures": 0,
+  "settings": {
+    "format": "json_schema",
+    "num_ctx": 8192,
+    "num_predict": 2048,
+    "seed": 42,
+    "temperature": 0
+  },
+  "structure_match": 0.6666666666666666
+}

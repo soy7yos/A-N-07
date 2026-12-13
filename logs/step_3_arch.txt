@@ -1,0 +1,36 @@
+# live 1회차
+$ python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm live --output outputs/arch
+mode=live calls=20 schema_failures=0 functions=18 components=5 links=0 rejected=2 srs_linked=44/48
+
+# live 2회차 (다른 캐시·출력 폴더)
+$ python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm live --cache-dir outputs/live2/llm_cache --output outputs/live2/arch
+mode=live calls=20 schema_failures=0 functions=18 components=4 links=2 rejected=3 srs_linked=44/48
+
+# live 두 번 구조 비교
+$ python -m avagent.live_check --config configs/agent.yaml --runs outputs/arch outputs/live2/arch --output outputs/live_check.json
+{"only_in_first": ["FN-0351", "FN-0381", "LC-0011", "LC-0031", "LC-0221"], "only_in_second": ["FN-0351", "FN-0361", "LC-0011", "LC-0121"], "runs": 2, "schema_failures": 0, "settings": {"format": "json_schema", "num_ctx": 8192, "num_predict": 2048, "seed": 42, "temperature": 0}, "structure_match": 0.6666666666666666}
+exit=0
+
+# replay 1회차
+$ python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm replay --output outputs/arch
+mode=replay calls=20 schema_failures=0 functions=18 components=5 links=0 rejected=2 srs_linked=44/48
+exit=0
+architecture.json SHA256 6DF13ADD6BB6B6B2386FF0C6FA5637EB17E408CFC3596F54E3ACE64F0982648A
+
+# replay 2회차
+$ python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm replay --output outputs/arch
+mode=replay calls=20 schema_failures=0 functions=18 components=5 links=0 rejected=2 srs_linked=44/48
+exit=0
+architecture.json SHA256 6DF13ADD6BB6B6B2386FF0C6FA5637EB17E408CFC3596F54E3ACE64F0982648A
+
+live 1회차 SHA256 6DF13ADD6BB6B6B2386FF0C6FA5637EB17E408CFC3596F54E3ACE64F0982648A
+replay 두 번 해시 동일: True / live 1회차와 동일: True
+
+# replay 캐시 없음 확인 (빈 캐시 폴더)
+$ python -m avagent.arch --config configs/agent.yaml --index outputs/index --llm replay --cache-dir empty_cache --output outputs/arch_miss
+replay 실패: 캐시에 없는 prompt_sha256 7c806b5e3350919e215a9d61142b940d420e0343f72581fc9ab26a3a10e2fb47 (호출하지 않음)
+exit=2
+
+$ python -m pytest tests -q
+4 passed in 1.87s
+exit=0

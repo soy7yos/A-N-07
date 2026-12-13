@@ -1,0 +1,101 @@
+{
+ "prompt_sha256": "fd90eb58963c05dfdc8d495c97fed2bf073ae26cb25cefead4e5506b67b5021b",
+ "request": {
+  "format": {
+   "properties": {
+    "functions": {
+     "items": {
+      "properties": {
+       "evidence_chunks": {
+        "items": {
+         "enum": [
+          "srs:SRS-011",
+          "srs:SRS-012",
+          "srs:SRS-013",
+          "srs:SRS-014",
+          "srs:SRS-015",
+          "srs:SRS-016",
+          "srs:SRS-041",
+          "srs:SRS-047",
+          "sys:SYS-006",
+          "sys:SYS-009",
+          "sys:SYS-010"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       "inputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "name": {
+        "type": "string"
+       },
+       "outputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "req_ids": {
+        "items": {
+         "enum": [
+          "SRS-011",
+          "SRS-012",
+          "SRS-013",
+          "SRS-014",
+          "SRS-015",
+          "SRS-016",
+          "SRS-041",
+          "SRS-047"
+         ],
+         "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array"
+       }
+      },
+      "required": [
+       "name",
+       "req_ids",
+       "inputs",
+       "outputs",
+       "evidence_chunks"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "functions"
+   ],
+   "type": "object"
+  },
+  "messages": [
+   {
+    "content": "당신은 소형 로켓 비행 제어 소프트웨어의 아키텍트입니다. 주어진 청크만 근거로, 상위 요구사항을 실현하는 논리 기능을 제안하세요. 기능 하나는 SRS 1~3건을 묶고, 청크에 나온 SRS가 모두 어느 기능엔가 인용되게 합니다. req_ids에는 SRS ID를, evidence_chunks에는 그 SRS가 담긴 청크의 chunk_id를 적습니다. name은 짧은 한국어, inputs·outputs는 메시지 ID나 내부 데이터 이름입니다. JSON만 답하세요.",
+    "role": "system"
+   },
+   {
+    "content": "상위 요구사항 SYS-006: 비행 제어기는 정점을 감지하고 감속 낙하산 점화 장치를 작동해야 한다.\n\n청크:\n[srs:SRS-011] SRS-011 function BOOST BOOST 로 전이한 시각을 기록해 SRS-013 의 시간 조건에 쓴다.\n[srs:SRS-012] SRS-012 state COAST COAST 상태에서 altitude_m 가 직전 BARO_DATA 표본보다 낮은 BARO_DATA 표본이 연속 5개 들어오면 다섯째 표본에서 APOGEE 로 전이한다.\n[srs:SRS-013] SRS-013 state COAST BOOST 나 COAST 상태에서 BOOST 로 전이한 시각부터 25000 ms 이상 지난 메시지를 처음 받으면 그 메시지에서 APOGEE 로 전이한다.\n[srs:SRS-014] SRS-014 safety APOGEE APOGEE 로 전이할 때 channel 이 DROGUE 이고 duration_ms 가 1000 인 PYRO_CMD 를 한 번 내보낸다.\n[srs:SRS-015] SRS-015 safety ALL PYRO_CMD 는 SRS-014 와 SRS-025 의 경우에만 내보내며 한 비행에서 한 번을 넘지 않는다.\n[srs:SRS-016] SRS-016 performance APOGEE 정점 감지는 실제 최고 고도 표본을 받은 뒤 300 ms 안에 이루어져야 한다.\n[srs:SRS-041] SRS-041 interface ALL BARO_DATA 는 BARO 에서 40 ms 주기로 받는다.\n[srs:SRS-047] SRS-047 interface APOGEE PYRO_CMD 는 점화 장치 PYRO 로 보내며 channel 과 duration_ms 를 담는다.\n[sys:SYS-006] SYS-006 APOGEE 비행 제어기는 정점을 감지하고 감속 낙하산 점화 장치를 작동해야 한다.\n[sys:SYS-010] SYS-010 ALL 비행 제어기는 전원 부족을 감지하면 안전 상태로 전환해야 한다.\n[sys:SYS-009] SYS-009 ALL 비행 제어기는 관성 센서 이상을 감지하면 안전 상태로 전환해야 한다.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen2.5:7b",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "seed": 42,
+   "temperature": 0
+  },
+  "stream": false
+ },
+ "response": "{\n  \"functions\": [\n    {\n      \"name\": \"정점 감지 및 점화 장치 작동\",\n      \"req_ids\": [\"SRS-012\", \"SRS-013\", \"SRS-014\"],\n      \"inputs\": [\"altitude_m\", \"BARO_DATA\", \"BOOST\", \"COAST\", \"APOGEE\"],\n      \"outputs\": [\"PYRO_CMD\", \"channel\", \"duration_ms\"],\n      \"evidence_chunks\": [\"srs:SRS-012\", \"srs:SRS-013\", \"srs:SRS-014\", \"srs:SRS-015\"]\n    }\n  ]\n}"
+}

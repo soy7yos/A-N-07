@@ -1,0 +1,90 @@
+{
+ "prompt_sha256": "9dfa6ad23a86e6c3baa0cd16fb039b078195ce231183d3d42ac752199e40bc87",
+ "request": {
+  "format": {
+   "properties": {
+    "functions": {
+     "items": {
+      "properties": {
+       "evidence_chunks": {
+        "items": {
+         "enum": [
+          "srs:SRS-003",
+          "srs:SRS-004",
+          "srs:SRS-046",
+          "sys:SYS-002",
+          "sys:SYS-015"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       "inputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "name": {
+        "type": "string"
+       },
+       "outputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "req_ids": {
+        "items": {
+         "enum": [
+          "SRS-003",
+          "SRS-004",
+          "SRS-046"
+         ],
+         "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array"
+       }
+      },
+      "required": [
+       "name",
+       "req_ids",
+       "inputs",
+       "outputs",
+       "evidence_chunks"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "functions"
+   ],
+   "type": "object"
+  },
+  "messages": [
+   {
+    "content": "당신은 소형 로켓 비행 제어 소프트웨어의 아키텍트입니다. 주어진 청크만 근거로, 상위 요구사항을 실현하는 논리 기능을 제안하세요. 기능 하나는 SRS 1~3건을 묶고, 청크에 나온 SRS가 모두 어느 기능엔가 인용되게 합니다. req_ids에는 SRS ID를, evidence_chunks에는 그 SRS가 담긴 청크의 chunk_id를 적습니다. name은 짧은 한국어, inputs·outputs는 메시지 ID나 내부 데이터 이름입니다. JSON만 답하세요.",
+    "role": "system"
+   },
+   {
+    "content": "상위 요구사항 SYS-002: 비행 제어기는 지상 명령 ARM 과 DISARM 을 처리해야 한다.\n\n청크:\n[srs:SRS-003] SRS-003 state PAD PAD 상태에서 cmd 가 ARM 인 GND_CMD 를 받고 SRS-005 의 수락 조건을 만족하면 무장하고, cmd 가 DISARM 인 GND_CMD 를 받으면 무장을 해제하며, 두 경우 모두 PAD 에 머문다.\n[srs:SRS-004] SRS-004 function ALL PAD 가 아닌 상태에서 받은 GND_CMD 는 cmd 값과 관계없이 무시한다.\n[srs:SRS-046] SRS-046 interface PAD GND_CMD 는 지상국에서 주기 없이 받으며 cmd 는 ARM 과 DISARM 가운데 하나이다.\n[sys:SYS-002] SYS-002 PAD 비행 제어기는 지상 명령 ARM 과 DISARM 을 처리해야 한다.\n[sys:SYS-015] SYS-015 PAD 비행 제어기는 지상 명령을 받으면 처리 결과를 확인 응답으로 돌려보내야 한다.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen2.5:7b",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "seed": 42,
+   "temperature": 0
+  },
+  "stream": false
+ },
+ "response": "{\n  \"functions\": [\n    {\n      \"name\": \"지상 명령 처리\",\n      \"req_ids\": [\"SRS-003\", \"SRS-004\", \"SRS-046\"],\n      \"inputs\": [\"GND_CMD\"],\n      \"outputs\": [\"확인 응답\"],\n      \"evidence_chunks\": [\"srs:SRS-003\", \"srs:SRS-004\", \"srs:SRS-046\"]\n    }\n  ]\n}"
+}

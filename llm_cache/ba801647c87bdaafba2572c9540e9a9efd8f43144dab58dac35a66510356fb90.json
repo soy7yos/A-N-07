@@ -1,0 +1,93 @@
+{
+ "prompt_sha256": "ba801647c87bdaafba2572c9540e9a9efd8f43144dab58dac35a66510356fb90",
+ "request": {
+  "format": {
+   "properties": {
+    "functions": {
+     "items": {
+      "properties": {
+       "evidence_chunks": {
+        "items": {
+         "enum": [
+          "con:CON-009",
+          "srs:SRS-029",
+          "srs:SRS-030",
+          "srs:SRS-031",
+          "srs:SRS-045",
+          "sys:SYS-009",
+          "sys:SYS-010"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       "inputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "name": {
+        "type": "string"
+       },
+       "outputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "req_ids": {
+        "items": {
+         "enum": [
+          "SRS-029",
+          "SRS-030",
+          "SRS-031",
+          "SRS-045"
+         ],
+         "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array"
+       }
+      },
+      "required": [
+       "name",
+       "req_ids",
+       "inputs",
+       "outputs",
+       "evidence_chunks"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "functions"
+   ],
+   "type": "object"
+  },
+  "messages": [
+   {
+    "content": "당신은 소형 로켓 비행 제어 소프트웨어의 아키텍트입니다. 주어진 청크만 근거로, 상위 요구사항을 실현하는 논리 기능을 제안하세요. 기능 하나는 SRS 1~3건을 묶고, 청크에 나온 SRS가 모두 어느 기능엔가 인용되게 합니다. req_ids에는 SRS ID를, evidence_chunks에는 그 SRS가 담긴 청크의 chunk_id를 적습니다. name은 짧은 한국어, inputs·outputs는 메시지 ID나 내부 데이터 이름입니다. JSON만 답하세요.",
+    "role": "system"
+   },
+   {
+    "content": "상위 요구사항 SYS-010: 비행 제어기는 전원 부족을 감지하면 안전 상태로 전환해야 한다.\n\n청크:\n[srs:SRS-029] SRS-029 state ALL BOOST, COAST, APOGEE, DESCENT 상태에서 voltage_v 가 6.6 V 미만인 BATT_DATA 표본이 연속 10개 들어오면 열째 표본에서 SAFE 로 전이한다.\n[srs:SRS-030] SRS-030 safety ALL 배터리 저전압 판정 기준은 voltage_v 6.8 V 미만으로 한다.\n[srs:SRS-031] SRS-031 function SAFE SRS-029 로 SAFE 에 들어가면 code 가 LOW_BATT 인 FAULT_EVT 를 내보낸다.\n[srs:SRS-045] SRS-045 interface ALL BATT_DATA 는 BATT 에서 100 ms 주기로 받는다.\n[sys:SYS-010] SYS-010 ALL 비행 제어기는 전원 부족을 감지하면 안전 상태로 전환해야 한다.\n[sys:SYS-009] SYS-009 ALL 비행 제어기는 관성 센서 이상을 감지하면 안전 상태로 전환해야 한다.\n[con:CON-009] CON-009 ALL 센서가 멈추거나 전원이 부족하면 기체를 안전 상태로 둔다.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen2.5:7b",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "seed": 42,
+   "temperature": 0
+  },
+  "stream": false
+ },
+ "response": "{\n  \"functions\": [\n    {\n      \"name\": \"전원부족 감지 및 안전 상태 전환\",\n      \"req_ids\": [\"SRS-029\", \"SRS-030\", \"SRS-031\"],\n      \"inputs\": [\"BATT_DATA\"],\n      \"outputs\": [\"FAULT_EVT\", \"SAFE_STATE\"],\n      \"evidence_chunks\": [\"srs:SRS-029\", \"srs:SRS-030\", \"srs:SRS-031\"]\n    }\n  ]\n}"
+}

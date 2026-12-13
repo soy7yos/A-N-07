@@ -1,0 +1,13 @@
+# avagent 공통 설정
+spec: outputs/spec            # requirements.jsonl 위치 (인용 ID 존재 확인용)
+host: http://localhost:11434  # 로컬 ollama 서버
+model: qwen2.5:7b
+operator: soy                 # generation_log의 호출한 사람
+context_top_k: 3              # 호출마다 TF-IDF로 덧붙이는 맥락 청크 수
+max_retries: 2                # 스키마 검사에 걸리면 다시 묻는 횟수
+timeout_s: 900                # CPU 실행이라 호출 하나가 몇 분 걸릴 수 있다
+options:                      # 결정성 설정 — 같은 프롬프트면 같은 답이 나오게
+  temperature: 0
+  seed: 42
+  num_ctx: 8192
+  num_predict: 2048

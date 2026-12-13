@@ -1,0 +1,612 @@
+{
+ "components": [
+  {
+   "call_id": "arch-lc",
+   "evidence_chunks": [
+    "msg:BARO_DATA",
+    "msg:BATT_DATA",
+    "msg:BEACON",
+    "msg:FAULT_EVT",
+    "msg:GND_CMD",
+    "msg:GNSS_DATA",
+    "msg:IMU_DATA",
+    "msg:PYRO_CMD",
+    "msg:STATE_EVT",
+    "msg:TELEMETRY",
+    "srs:SRS-001",
+    "srs:SRS-002",
+    "srs:SRS-005",
+    "srs:SRS-006",
+    "srs:SRS-007",
+    "srs:SRS-012",
+    "srs:SRS-013",
+    "srs:SRS-014",
+    "srs:SRS-015",
+    "srs:SRS-017",
+    "srs:SRS-018",
+    "srs:SRS-019",
+    "srs:SRS-020",
+    "srs:SRS-021",
+    "srs:SRS-042",
+    "sys:SYS-001"
+   ],
+   "function_ids": [
+    "FN-0011",
+    "FN-0051",
+    "FN-0121",
+    "FN-0171",
+    "FN-0191"
+   ],
+   "id": "LC-0011",
+   "message_ids": [
+    "BARO_DATA",
+    "BATT_DATA",
+    "BEACON",
+    "FAULT_EVT",
+    "GND_CMD",
+    "GNSS_DATA",
+    "IMU_DATA",
+    "PYRO_CMD",
+    "STATE_EVT",
+    "TELEMETRY"
+   ],
+   "name": "비행상태관리",
+   "req_ids": [
+    "SRS-001",
+    "SRS-002",
+    "SRS-005",
+    "SRS-006",
+    "SRS-007",
+    "SRS-012",
+    "SRS-013",
+    "SRS-014",
+    "SRS-017",
+    "SRS-018",
+    "SRS-019",
+    "SRS-020",
+    "SRS-021",
+    "SRS-042"
+   ]
+  },
+  {
+   "call_id": "arch-lc",
+   "evidence_chunks": [
+    "msg:BATT_DATA",
+    "msg:FAULT_EVT",
+    "msg:GND_CMD",
+    "msg:GNSS_DATA",
+    "msg:STATE_EVT",
+    "srs:SRS-003",
+    "srs:SRS-004",
+    "srs:SRS-046"
+   ],
+   "function_ids": [
+    "FN-0031"
+   ],
+   "id": "LC-0031",
+   "message_ids": [
+    "BATT_DATA",
+    "FAULT_EVT",
+    "GND_CMD",
+    "GNSS_DATA",
+    "STATE_EVT"
+   ],
+   "name": "비행준비확인",
+   "req_ids": [
+    "SRS-003",
+    "SRS-004",
+    "SRS-046"
+   ]
+  },
+  {
+   "call_id": "arch-lc",
+   "evidence_chunks": [
+    "msg:IMU_DATA",
+    "msg:STATE_EVT",
+    "srs:SRS-008",
+    "srs:SRS-009",
+    "srs:SRS-039",
+    "srs:SRS-040",
+    "srs:SRS-043",
+    "srs:SRS-044",
+    "sys:SYS-003",
+    "sys:SYS-004"
+   ],
+   "function_ids": [
+    "FN-0081",
+    "FN-0401",
+    "FN-0431"
+   ],
+   "id": "LC-0081",
+   "message_ids": [
+    "IMU_DATA",
+    "STATE_EVT"
+   ],
+   "name": "이륙감지",
+   "req_ids": [
+    "SRS-008",
+    "SRS-009",
+    "SRS-039",
+    "SRS-040",
+    "SRS-043",
+    "SRS-044"
+   ]
+  },
+  {
+   "call_id": "arch-lc",
+   "evidence_chunks": [
+    "con:CON-009",
+    "msg:BATT_DATA",
+    "msg:FAULT_EVT",
+    "msg:IMU_DATA",
+    "srs:SRS-022",
+    "srs:SRS-023",
+    "srs:SRS-025",
+    "srs:SRS-026",
+    "srs:SRS-027",
+    "srs:SRS-028",
+    "srs:SRS-029",
+    "srs:SRS-030",
+    "srs:SRS-031",
+    "srs:SRS-045",
+    "sys:SYS-009",
+    "sys:SYS-010"
+   ],
+   "function_ids": [
+    "FN-0221",
+    "FN-0251",
+    "FN-0291",
+    "FN-0451"
+   ],
+   "id": "LC-0221",
+   "message_ids": [
+    "BATT_DATA",
+    "FAULT_EVT",
+    "IMU_DATA"
+   ],
+   "name": "안전상태전환",
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-025",
+    "SRS-026",
+    "SRS-027",
+    "SRS-028",
+    "SRS-029",
+    "SRS-030",
+    "SRS-031",
+    "SRS-045"
+   ]
+  },
+  {
+   "call_id": "arch-lc",
+   "evidence_chunks": [
+    "msg:BARO_DATA",
+    "msg:BATT_DATA",
+    "msg:GNSS_DATA",
+    "msg:IMU_DATA",
+    "msg:TELEMETRY",
+    "srs:SRS-032",
+    "srs:SRS-033",
+    "srs:SRS-034",
+    "srs:SRS-035",
+    "srs:SRS-036",
+    "srs:SRS-037",
+    "srs:SRS-038",
+    "sys:SYS-012"
+   ],
+   "function_ids": [
+    "FN-0321",
+    "FN-0351",
+    "FN-0381"
+   ],
+   "id": "LC-0321",
+   "message_ids": [
+    "BARO_DATA",
+    "BATT_DATA",
+    "GNSS_DATA",
+    "IMU_DATA",
+    "TELEMETRY"
+   ],
+   "name": "메시지처리",
+   "req_ids": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034",
+    "SRS-035",
+    "SRS-036",
+    "SRS-037",
+    "SRS-038"
+   ]
+  }
+ ],
+ "functions": [
+  {
+   "call_id": "arch-fn-SYS-001",
+   "evidence_chunks": [
+    "srs:SRS-001",
+    "srs:SRS-002",
+    "sys:SYS-001"
+   ],
+   "id": "FN-0011",
+   "inputs": [
+    "from_state",
+    "to_state"
+   ],
+   "name": "비행상태변경",
+   "outputs": [
+    "STATE_EVT"
+   ],
+   "req_ids": [
+    "SRS-001",
+    "SRS-002"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-002",
+   "evidence_chunks": [
+    "srs:SRS-003",
+    "srs:SRS-004",
+    "srs:SRS-046"
+   ],
+   "id": "FN-0031",
+   "inputs": [
+    "GND_CMD"
+   ],
+   "name": "지상 명령 처리",
+   "outputs": [
+    "확인 응답"
+   ],
+   "req_ids": [
+    "SRS-003",
+    "SRS-004",
+    "SRS-046"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-003",
+   "evidence_chunks": [
+    "srs:SRS-005",
+    "srs:SRS-006",
+    "srs:SRS-007"
+   ],
+   "id": "FN-0051",
+   "inputs": [
+    "GNSS_DATA",
+    "BATT_DATA"
+   ],
+   "name": "비행 준비 조건 확인",
+   "outputs": [
+    "FAULT_EVT",
+    "ARMED_STATE"
+   ],
+   "req_ids": [
+    "SRS-005",
+    "SRS-006",
+    "SRS-007"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-004",
+   "evidence_chunks": [
+    "srs:SRS-008",
+    "srs:SRS-009",
+    "srs:SRS-039"
+   ],
+   "id": "FN-0081",
+   "inputs": [
+    "IMU_DATA.accel_z"
+   ],
+   "name": "이륙 감지",
+   "outputs": [
+    "BOOST 상태 전이 신호"
+   ],
+   "req_ids": [
+    "SRS-008",
+    "SRS-009",
+    "SRS-039"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-005",
+   "evidence_chunks": [
+    "srs:SRS-010"
+   ],
+   "id": "FN-0101",
+   "inputs": [
+    "accel_z",
+    "IMU_DATA"
+   ],
+   "name": "연소 종료 감지",
+   "outputs": [
+    "COAST"
+   ],
+   "req_ids": [
+    "SRS-010"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-006",
+   "evidence_chunks": [
+    "srs:SRS-012",
+    "srs:SRS-013",
+    "srs:SRS-014",
+    "srs:SRS-015"
+   ],
+   "id": "FN-0121",
+   "inputs": [
+    "altitude_m",
+    "BARO_DATA",
+    "APOGEE",
+    "BOOST",
+    "DROGUE"
+   ],
+   "name": "정점 감지 및 점화",
+   "outputs": [
+    "PYRO_CMD",
+    "APOGEE"
+   ],
+   "req_ids": [
+    "SRS-012",
+    "SRS-013",
+    "SRS-014"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-006-gap",
+   "evidence_chunks": [
+    "srs:SRS-016",
+    "srs:SRS-041",
+    "srs:SRS-047"
+   ],
+   "id": "FN-0161",
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "name": "정점 감지 및 점화 장치 작동",
+   "outputs": [
+    "PYRO_CMD"
+   ],
+   "req_ids": [
+    "SRS-016",
+    "SRS-041",
+    "SRS-047"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-007",
+   "evidence_chunks": [
+    "srs:SRS-017",
+    "srs:SRS-018",
+    "srs:SRS-042"
+   ],
+   "id": "FN-0171",
+   "inputs": [
+    "BARO_DATA"
+   ],
+   "name": "하강 감지",
+   "outputs": [
+    "STATE_TRANSITION"
+   ],
+   "req_ids": [
+    "SRS-017",
+    "SRS-018",
+    "SRS-042"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-008",
+   "evidence_chunks": [
+    "srs:SRS-019",
+    "srs:SRS-020",
+    "srs:SRS-021"
+   ],
+   "id": "FN-0191",
+   "inputs": [
+    "GNSS_DATA"
+   ],
+   "name": "착지 후 위치 송신",
+   "outputs": [
+    "BEACON"
+   ],
+   "req_ids": [
+    "SRS-019",
+    "SRS-020",
+    "SRS-021"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-009",
+   "evidence_chunks": [
+    "srs:SRS-022",
+    "srs:SRS-023",
+    "srs:SRS-026"
+   ],
+   "id": "FN-0221",
+   "inputs": [
+    "IMU_DATA",
+    "SAFE"
+   ],
+   "name": "관성센서 이상 감지",
+   "outputs": [
+    "FAULT_EVT",
+    "SAFE"
+   ],
+   "req_ids": [
+    "SRS-022",
+    "SRS-023",
+    "SRS-026"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-009-gap",
+   "evidence_chunks": [
+    "srs:SRS-025",
+    "srs:SRS-027",
+    "srs:SRS-028",
+    "sys:SYS-009"
+   ],
+   "id": "FN-0251",
+   "inputs": [
+    "INERTIAL_SENSOR_DATA",
+    "BARO_DATA",
+    "PYRO_CMD",
+    "LANDING_CONDITIONS"
+   ],
+   "name": "관성센서 이상 감지 및 안전 상태 전환",
+   "outputs": [
+    "STATE_TRANSITION",
+    "PYRO_CMD_OUTPUT"
+   ],
+   "req_ids": [
+    "SRS-025",
+    "SRS-027",
+    "SRS-028"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-010",
+   "evidence_chunks": [
+    "srs:SRS-029",
+    "srs:SRS-030",
+    "srs:SRS-031"
+   ],
+   "id": "FN-0291",
+   "inputs": [
+    "BATT_DATA"
+   ],
+   "name": "전원부족 감지 및 안전 상태 전환",
+   "outputs": [
+    "FAULT_EVT",
+    "SAFE_STATE"
+   ],
+   "req_ids": [
+    "SRS-029",
+    "SRS-030",
+    "SRS-031"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-011",
+   "evidence_chunks": [
+    "srs:SRS-032",
+    "srs:SRS-033",
+    "srs:SRS-034"
+   ],
+   "id": "FN-0321",
+   "inputs": [
+    "state",
+    "altitude_m",
+    "batt_v"
+   ],
+   "name": "텔레메트리 송신",
+   "outputs": [
+    "ALL_TELEMETRY"
+   ],
+   "req_ids": [
+    "SRS-032",
+    "SRS-033",
+    "SRS-034"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-012",
+   "evidence_chunks": [
+    "srs:SRS-035",
+    "srs:SRS-036",
+    "srs:SRS-037"
+   ],
+   "id": "FN-0351",
+   "inputs": [
+    "메시지"
+   ],
+   "name": "프레임 처리",
+   "outputs": [
+    "처리 결과",
+    "오버플로우 표본(없을 경우 null)"
+   ],
+   "req_ids": [
+    "SRS-035",
+    "SRS-036",
+    "SRS-037"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-012-gap",
+   "evidence_chunks": [
+    "srs:SRS-037",
+    "srs:SRS-038",
+    "sys:SYS-012"
+   ],
+   "id": "FN-0381",
+   "inputs": [
+    "입력 메시지"
+   ],
+   "name": "프레임 내 처리",
+   "outputs": [
+    "프레임 처리 결과"
+   ],
+   "req_ids": [
+    "SRS-038"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-004-gap",
+   "evidence_chunks": [
+    "srs:SRS-040",
+    "sys:SYS-004"
+   ],
+   "id": "FN-0401",
+   "inputs": [
+    "IMU_DATA.accel_z"
+   ],
+   "name": "이륙 감지",
+   "outputs": [
+    " TAKEOFF_DETECTED"
+   ],
+   "req_ids": [
+    "SRS-040"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-003-gap",
+   "evidence_chunks": [
+    "srs:SRS-043",
+    "srs:SRS-044",
+    "sys:SYS-003"
+   ],
+   "id": "FN-0431",
+   "inputs": [
+    "GNSS_DATA"
+   ],
+   "name": "위성항법 수신 상태 확인",
+   "outputs": [
+    "위치 유효성 판단 결과"
+   ],
+   "req_ids": [
+    "SRS-043",
+    "SRS-044"
+   ]
+  },
+  {
+   "call_id": "arch-fn-SYS-010-gap",
+   "evidence_chunks": [
+    "con:CON-009",
+    "srs:SRS-045",
+    "sys:SYS-010"
+   ],
+   "id": "FN-0451",
+   "inputs": [
+    "BATT_DATA"
+   ],
+   "name": "전원 부족 감지 및 안전 상태 전환",
+   "outputs": [
+    "안전 상태 전환 신호"
+   ],
+   "req_ids": [
+    "SRS-045"
+   ]
+  }
+ ],
+ "links": []
+}

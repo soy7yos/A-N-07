@@ -1,0 +1,95 @@
+{
+ "prompt_sha256": "466b2d4c396cfa7ed8fdc5c77ebac546708b3032ab880ed3e29799077c11ae4f",
+ "request": {
+  "format": {
+   "properties": {
+    "functions": {
+     "items": {
+      "properties": {
+       "evidence_chunks": {
+        "items": {
+         "enum": [
+          "con:CON-003",
+          "srs:SRS-005",
+          "srs:SRS-006",
+          "srs:SRS-007",
+          "srs:SRS-043",
+          "srs:SRS-044",
+          "sys:SYS-003",
+          "sys:SYS-011"
+         ],
+         "type": "string"
+        },
+        "maxItems": 4,
+        "type": "array"
+       },
+       "inputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "name": {
+        "type": "string"
+       },
+       "outputs": {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 5,
+        "type": "array"
+       },
+       "req_ids": {
+        "items": {
+         "enum": [
+          "SRS-005",
+          "SRS-006",
+          "SRS-007",
+          "SRS-043",
+          "SRS-044"
+         ],
+         "type": "string"
+        },
+        "maxItems": 3,
+        "type": "array"
+       }
+      },
+      "required": [
+       "name",
+       "req_ids",
+       "inputs",
+       "outputs",
+       "evidence_chunks"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "functions"
+   ],
+   "type": "object"
+  },
+  "messages": [
+   {
+    "content": "당신은 소형 로켓 비행 제어 소프트웨어의 아키텍트입니다. 주어진 청크만 근거로, 상위 요구사항을 실현하는 논리 기능을 제안하세요. 기능 하나는 SRS 1~3건을 묶고, 청크에 나온 SRS가 모두 어느 기능엔가 인용되게 합니다. req_ids에는 SRS ID를, evidence_chunks에는 그 SRS가 담긴 청크의 chunk_id를 적습니다. name은 짧은 한국어, inputs·outputs는 메시지 ID나 내부 데이터 이름입니다. JSON만 답하세요.",
+    "role": "system"
+   },
+   {
+    "content": "상위 요구사항 SYS-003: 비행 제어기는 무장 전에 위성항법 수신 상태와 배터리 전압으로 발사 준비 조건을 확인해야 한다.\n\n청크:\n[srs:SRS-005] SRS-005 function PAD ARM 은 마지막으로 받은 GNSS_DATA 의 fix 가 3 이고 마지막으로 받은 BATT_DATA 의 voltage_v 가 7.0 V 이상일 때만 수락한다.\n[srs:SRS-006] SRS-006 function PAD ARM 을 수락하지 않으면 무장하지 않고 code 가 ARM_REJECTED 인 FAULT_EVT 를 내보낸다.\n[srs:SRS-007] SRS-007 safety PAD 무장하지 않은 동안에는 가속도 값과 관계없이 PAD 에서 다른 상태로 전이하지 않는다.\n[srs:SRS-043] SRS-043 interface ALL GNSS_DATA 는 GNSS 에서 200 ms 주기로 받는다.\n[srs:SRS-044] SRS-044 interface PAD GNSS_DATA 의 fix 가 2 이상이면 위치가 유효한 것으로 보고 ARM 수락 조건의 위치 조건을 만족한 것으로 본다.\n[sys:SYS-003] SYS-003 PAD 비행 제어기는 무장 전에 위성항법 수신 상태와 배터리 전압으로 발사 준비 조건을 확인해야 한다.\n[con:CON-003] CON-003 PAD 발사 대기 중 위성항법 수신 상태와 배터리 전압을 확인해 발사 준비 여부를 판단한다.\n[sys:SYS-011] SYS-011 ALL 비행 제어기는 비행 상태와 고도와 배터리 전압을 담은 텔레메트리를 주기적으로 송신해야 한다.",
+    "role": "user"
+   }
+  ],
+  "model": "qwen2.5:7b",
+  "options": {
+   "num_ctx": 8192,
+   "num_predict": 2048,
+   "seed": 42,
+   "temperature": 0
+  },
+  "stream": false
+ },
+ "response": "{\n  \"functions\": [\n    {\n      \"name\": \"비행 준비 조건 확인\",\n      \"req_ids\": [\"SRS-005\", \"SRS-006\", \"SRS-007\"],\n      \"inputs\": [\"GNSS_DATA\", \"BATT_DATA\"],\n      \"outputs\": [\"FAULT_EVT\", \"ARMED_STATE\"],\n      \"evidence_chunks\": [\"srs:SRS-005\", \"srs:SRS-006\", \"srs:SRS-007\"]\n    }\n  ]\n}"
+}
